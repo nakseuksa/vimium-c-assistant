@@ -1,0 +1,102 @@
+import sys
+import unittest
+from pathlib import Path
+
+SKILL_SCRIPTS = Path(__file__).resolve().parents[1] / "skills" / "vimium-c" / "scripts"
+if str(SKILL_SCRIPTS) not in sys.path:
+    sys.path.insert(0, str(SKILL_SCRIPTS))
+
+from vclib.key_parser import parse_key_mappings, tokenize_key_sequence
+
+
+class TestKeyParser(unittest.TestCase):
+    def test_basic_directives(self):
+        text = """
+# full-line hash comment
+" vim-style quote comment
+
+map j scrollDown count=2
+mapKey <c-j> <down>
+unmap f
+unmapAll
+shortcut userCustomized1 position="end"
+env myEnv host="github.com"
+"""
+        parsed = parse_key_mappings(text)
+        self.assertEqual(parsed.issues, ())
+        self.assertEqual(
+            [d.directive for d in parsed.directives],
+            ["map", "mapKey", "unmap", "unmapAll", "shortcut", "env"],
+        )
+        self.assertEqual(parsed.directives[0].target, "scrollDown")
+        self.assertEqual(parsed.directives[0].options, {"count": "2"})
+        self.assertEqual(parsed.directives[1].target, "<down>")
+        self.assertEqual(parsed.directives[4].target, "userCustomized1")
+        self.assertEqual(parsed.directives[5].target, "myEnv")
+        self.assertEqual(parsed.directives[5].options, {"host": "github.com"})
+
+    def test_hash_inside_quoted_option_not_stripped(self):
+        text = 'map gn openUrl url="https://example.com/#sec" # trailing comment\n'
+        parsed = parse_key_mappings(text)
+        self.assertEqual(parsed.issues, ())
+        self.assertEqual(len(parsed.directives), 1)
+        self.assertEqual(parsed.directives[0].options["url"], "https://example.com/#sec")
+
+    def test_key_tokens_and_modifiers(self):
+        tokens, issues = tokenize_key_sequence("gg")
+        self.assertEqual(issues, [])
+        self.assertEqual([t.canonical for t in tokens], ["g", "g"])
+
+        tokens, issues = tokenize_key_sequence("<c-a><a-s-f><enter><f12><v-next>")
+        self.assertEqual(issues, [])
+        self.assertEqual(
+            [t.canonical for t in tokens],
+            ["<c-a>", "<a-s-f>", "<enter>", "<f12>", "<v-next>"],
+        )
+        self.assertTrue(tokens[-1].is_virtual)
+
+        parsed = parse_key_mappings("mapKey <a:i> <c-e:i>\nmapKey <f:o> <tab:o>\n")
+        self.assertEqual(parsed.issues, ())
+        self.assertEqual(parsed.directives[0].key_tokens[0].mode_suffix, "i")
+        self.assertEqual(parsed.directives[1].key_tokens[0].mode_suffix, "o")
+
+    def test_invalid_key_notation(self):
+        _, issues = tokenize_key_sequence("<ctrl-a>")
+        self.assertEqual(len(issues), 1)
+        self.assertEqual(issues[0].code, "INVALID_MODIFIER")
+        self.assertIn("<c-a>", issues[0].suggestion or "")
+
+        _, issues = tokenize_key_sequence("<c-a")
+        self.assertEqual(len(issues), 1)
+        self.assertEqual(issues[0].code, "UNCLOSED_KEY_BRACKET")
+
+        _, issues = tokenize_key_sequence("<foobar>")
+        self.assertEqual(len(issues), 1)
+        self.assertEqual(issues[0].code, "INVALID_SPECIAL_KEY")
+
+    def test_runkey_and_line_continuation(self):
+        text = (
+            'map ,r runKey \\\n'
+            '  keys="j" expect="a#b" mask\n'
+        )
+        parsed = parse_key_mappings(text)
+        self.assertEqual(parsed.issues, ())
+        self.assertEqual(len(parsed.directives), 1)
+        d = parsed.directives[0]
+        self.assertEqual(d.line, 1)
+        self.assertEqual(d.target, "runKey")
+        self.assertEqual(d.options["keys"], "j")
+        self.assertEqual(d.options["expect"], "a#b")
+        self.assertIs(d.options["mask"], True)
+
+    def test_invalid_directive_and_arity(self):
+        text = "mapp j scrollDown\nmap j\nmapKey <a:z> b\n"
+        parsed = parse_key_mappings(text)
+        codes = [i.code for i in parsed.issues]
+        self.assertIn("UNKNOWN_DIRECTIVE", codes)
+        self.assertIn("MISSING_ARGUMENT", codes)
+        self.assertIn("INVALID_MODE_SUFFIX", codes)
+
+
+if __name__ == "__main__":
+    unittest.main()
