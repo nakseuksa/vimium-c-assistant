@@ -146,6 +146,61 @@ class TestJsonOps(unittest.TestCase):
             self.assertNotEqual(Path(res.backup_path), existing_bak)
             self.assertTrue(Path(res.backup_path).exists())
 
+    def test_patch_list_key_mappings_preserves_and_validates(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            src = Path(tmp) / "tpl.json"
+            out = Path(tmp) / "out.json"
+            src.write_text(
+                json.dumps({"name": "Vimium C", "keyMappings": ["unmapAll", "map j scrollDown"]}),
+                encoding="utf-8",
+            )
+            res = patch_vimium_json(
+                src,
+                PatchRequest(append_key_mappings="map ,x removeTab", output_path=out),
+                self.data,
+            )
+            self.assertTrue(res.ok, res.diagnostics)
+            self.assertTrue(res.applied)
+            loaded = json.loads(out.read_text(encoding="utf-8"))
+            self.assertEqual(loaded["keyMappings"], ["unmapAll", "map j scrollDown", "map ,x removeTab"])
+
+            bad_out = Path(tmp) / "bad_out.json"
+            res_bad = patch_vimium_json(
+                src,
+                PatchRequest(set_options=(("keyMappings", ["map ,x badCmd"]),), output_path=bad_out),
+                self.data,
+            )
+            self.assertFalse(res_bad.ok)
+            self.assertFalse(res_bad.applied)
+            self.assertFalse(bad_out.exists())
+
+    def test_null_exclusions_and_multiline_search_engines(self):
+        cfg = {
+            "name": "Vimium C",
+            "exclusionRules": [{"pattern": ":https://example.com/", "passKeys": None}],
+            "searchEngines": (
+                "! bang comment\n"
+                "g|google: https://www.google.com/search?q=%s \\\n"
+                "  blank=https://www.google.com/ Google\n"
+            ),
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            src = Path(tmp) / "nulls.json"
+            src.write_text(json.dumps(cfg), encoding="utf-8")
+            report = inspect_vimium_json(src, self.data)
+            self.assertTrue(report.ok, report.diagnostics)
+            self.assertEqual(report.diagnostics, ())
+
+            null_rules = Path(tmp) / "null_list.json"
+            null_rules.write_text(json.dumps({"name": "Vimium C", "exclusionRules": None}), encoding="utf-8")
+            res = patch_vimium_json(
+                null_rules,
+                PatchRequest(add_exclusions=((":https://a.com/", ""),), dry_run=True),
+                self.data,
+            )
+            self.assertTrue(res.ok)
+            self.assertIn("https://a.com/", res.diff)
+
 
 if __name__ == "__main__":
     unittest.main()

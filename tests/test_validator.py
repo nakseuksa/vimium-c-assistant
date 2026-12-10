@@ -83,6 +83,25 @@ class TestValidator(unittest.TestCase):
         self.assertEqual(res.error_count, 0)
         self.assertGreater(res.warning_count, 0)
 
+    def test_run_and_command_directives_validated(self):
+        res_run = validate_key_mappings(
+            'run f scrollDown\nrun ,r <v-missing> env="missingEnv"\n', self.data
+        )
+        codes = [d.code for d in res_run.diagnostics]
+        self.assertIn("OVERRIDES_DEFAULT", codes)
+        self.assertIn("UNDEFINED_VIRTUAL_KEY", codes)
+        self.assertIn("UNDEFINED_ENV", codes)
+
+        res_cmd_bad = validate_key_mappings("command myBad nonExistentCmd\n", self.data)
+        self.assertFalse(res_cmd_bad.ok)
+        self.assertIn("UNKNOWN_COMMAND", [d.code for d in res_cmd_bad.diagnostics])
+
+        res_cmd_ok = validate_key_mappings(
+            "command myScroll scrollDown count=3\nmap ,j myScroll\n", self.data
+        )
+        self.assertTrue(res_cmd_ok.ok, res_cmd_ok.diagnostics)
+        self.assertEqual(res_cmd_ok.error_count, 0)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -96,6 +96,12 @@ class TestExclusion(unittest.TestCase):
         warns = validate_exclusion_rules([ExclusionRule(pattern=r"https?://example\.com", pass_keys="")])
         self.assertIn("POSSIBLE_MISSING_CARET", [w.code for w in warns])
 
+    def test_null_pass_keys_treated_as_empty(self):
+        parsed = parse_exclusion_rules_text('[{"pattern": ":https://example.com/", "passKeys": null}]')
+        self.assertEqual(parsed[0].pass_keys, "")
+        m = evaluate_exclusion(parsed, "https://example.com/x")
+        self.assertEqual(m.mode, "disable_all")
+
 
 if __name__ == "__main__":
     unittest.main()

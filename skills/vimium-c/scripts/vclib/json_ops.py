@@ -68,13 +68,28 @@ def _load_json_dict(path: Path) -> dict[str, Any]:
     return parsed
 
 
+def _join_search_engine_lines(text: str) -> list[tuple[int, str]]:
+    raw_lines = text.splitlines()
+    logical: list[tuple[int, str]] = []
+    i = 0
+    while i < len(raw_lines):
+        start_line = i + 1
+        buf = raw_lines[i]
+        while buf.endswith("\\") and not buf.endswith("\\\\") and i + 1 < len(raw_lines):
+            i += 1
+            buf = buf[:-1] + " " + raw_lines[i].lstrip()
+        logical.append((start_line, buf))
+        i += 1
+    return logical
+
+
 def _inspect_search_engines(text: str) -> tuple[int, list[Diagnostic]]:
     diagnostics: list[Diagnostic] = []
     seen: dict[str, int] = {}
     count = 0
-    for idx, raw_line in enumerate(text.splitlines(), start=1):
+    for idx, raw_line in _join_search_engine_lines(text):
         line = raw_line.strip()
-        if not line or line.startswith("#") or line.startswith('"'):
+        if not line or line.startswith("#") or line.startswith('"') or line.startswith("!"):
             continue
         if ":" not in line:
             diagnostics.append(
@@ -100,8 +115,9 @@ def _inspect_search_engines(text: str) -> tuple[int, list[Diagnostic]]:
             )
             continue
         count += 1
+        is_re_only = url_part.strip().startswith(".")
         for key in keys:
-            if key in seen:
+            if not is_re_only and key in seen:
                 diagnostics.append(
                     Diagnostic(
                         severity="warning",
@@ -110,7 +126,7 @@ def _inspect_search_engines(text: str) -> tuple[int, list[Diagnostic]]:
                         message=f"Duplicate searchEngines keyword '{key}' (previously defined at line {seen[key]})",
                     )
                 )
-            else:
+            elif not is_re_only:
                 seen[key] = idx
         if not url_part.strip():
             diagnostics.append(
@@ -237,10 +253,12 @@ def inspect_vimium_json(path: Path, data: DataStore) -> JsonAuditReport:
                     )
                 )
                 continue
+            raw_pat = item.get("pattern")
+            raw_pk = item.get("passKeys")
             rules.append(
                 ExclusionRule(
-                    pattern=str(item.get("pattern", "")),
-                    pass_keys=str(item.get("passKeys", "")),
+                    pattern="" if raw_pat is None else str(raw_pat),
+                    pass_keys="" if raw_pk is None else str(raw_pk),
                     index=idx,
                 )
             )
@@ -337,18 +355,31 @@ def patch_vimium_json(
     updated_cfg = copy.deepcopy(original_cfg)
 
     if req.set_key_mappings is not None:
-        updated_cfg["keyMappings"] = req.set_key_mappings
+        if isinstance(updated_cfg.get("keyMappings"), list):
+            updated_cfg["keyMappings"] = req.set_key_mappings.splitlines()
+        else:
+            updated_cfg["keyMappings"] = req.set_key_mappings
 
     if req.append_key_mappings is not None:
-        existing = str(updated_cfg.get("keyMappings", ""))
-        sep = "\n" if existing and not existing.endswith("\n") else ""
-        addition = req.append_key_mappings
-        if addition and not addition.endswith("\n"):
-            addition += "\n"
-        updated_cfg["keyMappings"] = existing + sep + addition
+        existing_raw = updated_cfg.get("keyMappings")
+        if isinstance(existing_raw, list) and all(isinstance(item, str) for item in existing_raw):
+            updated_cfg["keyMappings"] = [*existing_raw, *req.append_key_mappings.splitlines()]
+        else:
+            existing = "" if existing_raw is None else str(existing_raw)
+            sep = "\n" if existing and not existing.endswith("\n") else ""
+            addition = req.append_key_mappings
+            if addition and not addition.endswith("\n"):
+                addition += "\n"
+            updated_cfg["keyMappings"] = existing + sep + addition
 
     if req.add_exclusions or req.remove_exclusions:
-        rules_list = list(updated_cfg.get("exclusionRules", []))
+        raw_rules = updated_cfg.get("exclusionRules")
+        if raw_rules is None:
+            rules_list: list[Any] = []
+        elif isinstance(raw_rules, list):
+            rules_list = list(raw_rules)
+        else:
+            raise ValueError(f"Expected 'exclusionRules' to be a list or null, got {type(raw_rules).__name__}")
         if req.remove_exclusions:
             remove_set = set(req.remove_exclusions)
             rules_list = [
@@ -368,11 +399,26 @@ def patch_vimium_json(
     for opt_key, opt_val in req.set_options:
         updated_cfg[opt_key] = opt_val
 
-    # Validate resulting keyMappings before writing
+    # Validate resulting keyMappings (string or list[str]) before writing
     diagnostics: list[Diagnostic] = []
     resulting_km = updated_cfg.get("keyMappings")
-    if isinstance(resulting_km, str):
-        km_res = validate_key_mappings(resulting_km, data)
+    if isinstance(resulting_km, list) and all(isinstance(item, str) for item in resulting_km):
+        km_to_validate: str | None = "\n".join(resulting_km)
+    elif isinstance(resulting_km, str):
+        km_to_validate = resulting_km
+    else:
+        km_to_validate = None
+        if resulting_km is not None:
+            diagnostics.append(
+                Diagnostic(
+                    severity="error",
+                    code="INVALID_OPTION_TYPE",
+                    line=0,
+                    message=f"Expected 'keyMappings' to be a string or list of strings, got {type(resulting_km).__name__}",
+                )
+            )
+    if km_to_validate is not None:
+        km_res = validate_key_mappings(km_to_validate, data)
         diagnostics.extend(km_res.diagnostics)
 
     has_error = any(d.severity == "error" for d in diagnostics)

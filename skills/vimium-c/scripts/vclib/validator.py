@@ -118,12 +118,15 @@ def validate_key_mappings(
 
     all_command_names = sorted(data.alias_to_command.keys())
 
-    # Pre-scan declared envs and virtual keys so forward references are valid.
+    # Pre-scan declared envs, custom command aliases, and virtual keys so forward references are valid.
     defined_envs: set[str] = set()
+    defined_commands: set[str] = set()
     defined_virtual_keys: set[str] = set()
     for d in parsed.directives:
         if d.directive == "env" and d.target:
             defined_envs.add(d.target)
+        elif d.directive == "command" and d.args:
+            defined_commands.add(d.args[0])
         elif d.directive in ("map", "run") and len(d.key_tokens) == 1 and d.key_tokens[0].is_virtual:
             defined_virtual_keys.add(d.key_tokens[0].canonical.lower())
 
@@ -172,14 +175,30 @@ def validate_key_mappings(
                 mapkey_edges.setdefault(mode, []).append((src, d.target, d.line))
             continue
 
-        if d.directive != "map":
+        if d.directive == "command":
+            if d.target and d.target not in data.alias_to_command and d.target not in defined_commands:
+                close = difflib.get_close_matches(d.target, all_command_names, n=3, cutoff=0.6)
+                diagnostics.append(
+                    Diagnostic(
+                        severity="error",
+                        code="UNKNOWN_COMMAND",
+                        line=d.line,
+                        message=f"Unknown Vimium C command '{d.target}' in 'command' directive",
+                        suggestion=", ".join(close) if close else None,
+                    )
+                )
             continue
 
-        # Validate command name
+        if d.directive not in ("map", "run"):
+            continue
+
+        # Validate command name for `map` (for `run`, target is a key/command-tree expression)
         canonical_cmd: str | None = None
-        if d.target:
+        if d.directive == "map" and d.target:
             if d.target in data.alias_to_command:
                 canonical_cmd = data.alias_to_command[d.target]
+            elif d.target in defined_commands:
+                canonical_cmd = d.target
             else:
                 close = difflib.get_close_matches(d.target, all_command_names, n=3, cutoff=0.6)
                 diagnostics.append(
@@ -191,6 +210,8 @@ def validate_key_mappings(
                         suggestion=", ".join(close) if close else None,
                     )
                 )
+        elif d.directive == "run":
+            canonical_cmd = "runKey"
 
         # Validate env reference option
         env_ref = d.options.get("env")
@@ -204,9 +225,9 @@ def validate_key_mappings(
                 )
             )
 
-        # Validate runKey options and virtual-key references
+        # Validate runKey / run options and virtual-key references
         if canonical_cmd == "runKey":
-            if not any(k in d.options for k in RUNKEY_TARGET_KEYS):
+            if d.directive == "map" and not any(k in d.options for k in RUNKEY_TARGET_KEYS):
                 diagnostics.append(
                     Diagnostic(
                         severity="error",
@@ -215,19 +236,24 @@ def validate_key_mappings(
                         message="'runKey' requires at least one of keys=, expect=, $then=, or $else=",
                     )
                 )
+            vkey_sources: list[str] = []
+            if d.directive == "run" and d.target:
+                vkey_sources.append(d.target)
             for opt_key in ("keys", "$then", "$else", "expect"):
                 val = d.options.get(opt_key)
                 if isinstance(val, str):
-                    for vkey in VIRTUAL_KEY_RE.findall(val):
-                        if vkey.lower() not in defined_virtual_keys:
-                            diagnostics.append(
-                                Diagnostic(
-                                    severity="warning",
-                                    code="UNDEFINED_VIRTUAL_KEY",
-                                    line=d.line,
-                                    message=f"runKey references virtual key '{vkey}' which is not mapped in this config",
-                                )
+                    vkey_sources.append(val)
+            for src_val in vkey_sources:
+                for vkey in VIRTUAL_KEY_RE.findall(src_val):
+                    if vkey.lower() not in defined_virtual_keys:
+                        diagnostics.append(
+                            Diagnostic(
+                                severity="warning",
+                                code="UNDEFINED_VIRTUAL_KEY",
+                                line=d.line,
+                                message=f"runKey references virtual key '{vkey}' which is not mapped in this config",
                             )
+                        )
 
         if not d.key_tokens:
             continue

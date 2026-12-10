@@ -115,6 +115,32 @@ env myEnv host="github.com"
         self.assertEqual(parsed.issues, ())
         self.assertEqual(len(parsed.directives), 7)
 
+    def test_literal_lt_and_double_lt_keys(self):
+        toks, issues = tokenize_key_sequence("<<")
+        self.assertEqual(issues, [])
+        self.assertEqual([t.canonical for t in toks], ["<", "<"])
+
+        parsed = parse_key_mappings("unmap <<\nmapKey Б <\n")
+        self.assertEqual(parsed.issues, ())
+        self.assertEqual([t.canonical for t in parsed.directives[0].key_tokens], ["<", "<"])
+        self.assertEqual(parsed.directives[1].target, "<")
+
+    def test_single_char_quote_keys_and_run_inline_hash(self):
+        text = (
+            "map ' Marks.activate # go to mark\n"
+            "mapKey э '\n"
+            'mapKey Э "\n'
+            "run <c-]:i> #key=Escape%2C27+de-de\n"
+        )
+        parsed = parse_key_mappings(text)
+        self.assertEqual(parsed.issues, (), parsed.issues)
+        self.assertEqual(len(parsed.directives), 4)
+        self.assertEqual(parsed.directives[0].key_tokens[0].canonical, "'")
+        self.assertEqual(parsed.directives[0].target, "Marks.activate")
+        self.assertEqual(parsed.directives[1].target, "'")
+        self.assertEqual(parsed.directives[2].target, '"')
+        self.assertEqual(parsed.directives[3].target, "#key=Escape%2C27+de-de")
+
 
 if __name__ == "__main__":
     unittest.main()

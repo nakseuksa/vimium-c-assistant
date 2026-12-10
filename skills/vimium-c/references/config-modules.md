@@ -24,15 +24,19 @@ See wiki pages `Search-engine-rules` and `How-to-...-on-Vomnibar`.
 - Placeholders: `%s` / `$s` (URL-encoded query), `$S` (raw query).
 - Optional `blank=https://example.com/` opens the homepage when the query is empty.
 - Vomnibar prefix filters: `:b` (bookmarks), `:h` (history), `:t` (open tabs), `:o` (omnibox/mixed).
-- `vomnibarOptions.styles` supports flags such as `dark`, `mono-url`, `time`, `icase`.
+- For case-insensitive matching, add `icase` to the command mapping: `map o Vomnibar.activate icase`.
+- `vomnibarOptions.styles` supports UI style flags such as `dark`, `mono-url`, `time`.
 
 ## 3. Built-in `vimium://` Pseudo-URLs
 
 See wiki page `Vimium-inner-URLs`:
 - `vimium://math <expr>` — inline calculator (used by default `v.m` / `math` search engine).
 - `vimium://copy <text>` — copy text to clipboard.
-- `vimium://sed/<pattern>` — regex text substitution pipeline.
-- `vimium://status/toggle-disabled` — toggle Vimium C enabled/disabled on the current page.
+- `vimium://parse <keyword> <url>` — extract search query from an existing URL and re-search with another engine.
+- `vimium://paste [sed-rules]` — read clipboard text, optionally apply `sed` rules, and convert to a URL.
+- `vimium://cd <jump-level> [subpath] [url]` — navigate relative URL paths like terminal `cd`.
+- `vimium://status toggle|disable|enable|reset` — change Vimium C's working status on the current tab.
+- `vimium://run <command-tree>` — execute a `runKey`-style command tree (useful inside bookmarks).
 - `vimium://options` / `vimium://show` — internal pages.
 
 ## 4. Custom CSS (`userDefinedCss`)

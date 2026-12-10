@@ -143,12 +143,19 @@ def _handle_test_exclusion(args: argparse.Namespace, _data: DataStore, fmt: str)
             raw = json.loads(Path(args.json_file).read_text(encoding="utf-8-sig"))
             if not isinstance(raw, dict):
                 raise ValueError("Expected JSON object in Vimium C config file")
-            for idx, item in enumerate(raw.get("exclusionRules", [])):
+            raw_ex = raw.get("exclusionRules")
+            if raw_ex is None:
+                raw_ex = []
+            elif not isinstance(raw_ex, list):
+                raise ValueError(f"Expected 'exclusionRules' to be a list or null, got {type(raw_ex).__name__}")
+            for idx, item in enumerate(raw_ex):
                 if isinstance(item, dict) and "pattern" in item:
+                    raw_pat = item["pattern"]
+                    raw_pk = item.get("passKeys")
                     rules.append(
                         ExclusionRule(
-                            pattern=str(item["pattern"]),
-                            pass_keys=str(item.get("passKeys", "")),
+                            pattern="" if raw_pat is None else str(raw_pat),
+                            pass_keys="" if raw_pk is None else str(raw_pk),
                             index=idx,
                         )
                     )

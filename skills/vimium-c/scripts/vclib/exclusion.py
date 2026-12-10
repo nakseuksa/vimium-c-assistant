@@ -46,10 +46,11 @@ def parse_exclusion_rules_text(text: str) -> list[ExclusionRule]:
         for idx, item in enumerate(data):
             if not isinstance(item, dict) or "pattern" not in item:
                 raise ValueError(f"Exclusion rule at index {idx} must be an object with 'pattern'")
+            raw_pk = item.get("passKeys") if "passKeys" in item else item.get("pass_keys")
             rules.append(
                 ExclusionRule(
-                    pattern=str(item["pattern"]),
-                    pass_keys=str(item.get("passKeys", item.get("pass_keys", ""))),
+                    pattern="" if item["pattern"] is None else str(item["pattern"]),
+                    pass_keys="" if raw_pk is None else str(raw_pk),
                     index=idx,
                 )
             )

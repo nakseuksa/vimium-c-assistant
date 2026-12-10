@@ -114,13 +114,14 @@ def _join_logical_lines(text: str) -> list[tuple[int, str]]:
 
 
 def _strip_comment(line: str) -> str:
-    """Strip full-line (# or \") and inline (# preceded by whitespace outside quotes) comments."""
+    """Strip full-line (# or \") and inline (# preceded and followed by whitespace outside quotes) comments."""
     stripped = line.lstrip()
     if not stripped or stripped.startswith("#") or stripped.startswith('"'):
         return ""
 
     in_quote: str | None = None
     escaped = False
+    n = len(line)
     for idx, ch in enumerate(line):
         if escaped:
             escaped = False
@@ -133,10 +134,16 @@ def _strip_comment(line: str) -> str:
                 in_quote = None
             continue
         if ch in ('"', "'"):
+            # Do not enter quote mode for a standalone single-char key token like `map ' ...` or `mapKey э '`
+            prev_ws = idx == 0 or line[idx - 1].isspace()
+            next_ws = idx + 1 == n or line[idx + 1].isspace()
+            if prev_ws and next_ws:
+                continue
             in_quote = ch
             continue
         if ch == "#" and idx > 0 and line[idx - 1].isspace():
-            return line[:idx].rstrip()
+            if idx + 1 == n or line[idx + 1].isspace() or line[idx + 1] == "#":
+                return line[:idx].rstrip()
     return line.rstrip()
 
 
@@ -148,7 +155,8 @@ def _split_shell_like(line: str, line_no: int) -> tuple[list[str], list[ParseIss
     in_quote: str | None = None
     escaped = False
     i = 0
-    while i < len(line):
+    n = len(line)
+    while i < n:
         ch = line[i]
         if escaped:
             buf.append(ch)
@@ -167,6 +175,10 @@ def _split_shell_like(line: str, line_no: int) -> tuple[list[str], list[ParseIss
             i += 1
             continue
         if ch in ('"', "'"):
+            if not buf and (i + 1 == n or line[i + 1].isspace()):
+                buf.append(ch)
+                i += 1
+                continue
             in_quote = ch
             buf.append(ch)
             i += 1
@@ -326,6 +338,11 @@ def tokenize_key_sequence(
     while i < len(seq):
         ch = seq[i]
         if ch == "<":
+            # Literal '<' when standalone or doubled (e.g., '<<' for moveTabLeft, '<<left>')
+            if i + 1 == len(seq) or seq[i + 1] == "<":
+                tokens.append(KeyToken(raw="<", canonical="<", is_virtual=False, mode_suffix=None))
+                i += 1
+                continue
             end = seq.find(">", i + 1)
             if end == -1:
                 issues.append(
