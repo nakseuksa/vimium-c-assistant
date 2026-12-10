@@ -1,0 +1,17 @@
+{
+  "name": "Vimium C",
+  "@time": "2026-12-10 12:00:00",
+  "environment": {
+    "extension": "2.12.3",
+    "platform": "linux"
+  },
+  "exclusionRules": [
+    {
+      "pattern": ":https://mail.google.com/",
+      "passKeys": "j k"
+    }
+  ],
+  "keyMappings": "unmap f\nmap f LinkHints.activate\n",
+  "searchEngines": "g: https://www.google.com/search?q=%s Google\ngh: https://github.com/search?q=$s GitHub\n",
+  "userDefinedCss": "/* custom */\n.HUD { border-radius: 6px; }\n"
+}
