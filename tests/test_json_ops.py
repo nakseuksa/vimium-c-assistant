@@ -29,6 +29,18 @@ class TestJsonOps(unittest.TestCase):
         self.assertEqual(report.section_counts["exclusionRules"], 1)
         self.assertEqual(report.section_counts["searchEngines"], 2)
 
+    def test_inspect_accepts_list_key_mappings(self):
+        cfg = {
+            "name": "Vimium C",
+            "keyMappings": ["unmapAll", "map j scrollDown"],
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp) / "list_km.json"
+            p.write_text(json.dumps(cfg), encoding="utf-8")
+            report = inspect_vimium_json(p, self.data)
+            self.assertTrue(report.ok, report.diagnostics)
+            self.assertEqual(report.section_counts["keyMappings_lines"], 2)
+
     def test_inspect_detects_broken_sections(self):
         broken = {
             "name": "Vimium C",

@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "synced_at_utc": "2026-12-10T05:31:51Z",
+  "upstream_repo_sha": "719036af2cdc6eddd81465343af6e2690a0272eb",
+  "upstream_wiki_sha": "72dcde49cf372f5e9e8a7404b76791af4bb39260",
+  "counts": {
+    "commands": 145,
+    "aliases": 36,
+    "default_mappings": 77,
+    "options": 41,
+    "wiki_pages": 23,
+    "wiki_sections": 83
+  }
+}

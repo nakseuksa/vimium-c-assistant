@@ -60,6 +60,10 @@ env myEnv host="github.com"
         self.assertEqual(parsed.directives[0].key_tokens[0].mode_suffix, "i")
         self.assertEqual(parsed.directives[1].key_tokens[0].mode_suffix, "o")
 
+        parsed_insert = parse_key_mappings("map <c-e:i> scrollDown\nmapKey <a:m> b\nmapKey <g:e> h\n")
+        self.assertEqual(parsed_insert.issues, ())
+        self.assertEqual(parsed_insert.directives[0].key_tokens[0].mode_suffix, "i")
+
     def test_invalid_key_notation(self):
         _, issues = tokenize_key_sequence("<ctrl-a>")
         self.assertEqual(len(issues), 1)
@@ -96,6 +100,20 @@ env myEnv host="github.com"
         self.assertIn("UNKNOWN_DIRECTIVE", codes)
         self.assertIn("MISSING_ARGUMENT", codes)
         self.assertIn("INVALID_MODE_SUFFIX", codes)
+
+    def test_vimium_c_variant_directives(self):
+        text = (
+            "unmapall\n"
+            "map! j scrollDown\n"
+            "run g <a-g> preferTabs=\"new\"\n"
+            "run! <a-c> c\n"
+            "mapkey <a:i> <c-e:i>\n"
+            "unmap! f\n"
+            "command myCmd scrollDown\n"
+        )
+        parsed = parse_key_mappings(text)
+        self.assertEqual(parsed.issues, ())
+        self.assertEqual(len(parsed.directives), 7)
 
 
 if __name__ == "__main__":

@@ -198,11 +198,18 @@ def inspect_vimium_json(path: Path, data: DataStore) -> JsonAuditReport:
         "userDefinedCss_lines": 0,
     }
 
-    # keyMappings
+    # keyMappings (Vimium C exports string, while templates like settings-template.json may use list[str])
     km = cfg.get("keyMappings")
-    if isinstance(km, str):
-        section_counts["keyMappings_lines"] = len([ln for ln in km.splitlines() if ln.strip()])
-        km_res = validate_key_mappings(km, data)
+    if isinstance(km, list) and all(isinstance(item, str) for item in km):
+        km_text: str | None = "\n".join(km)
+    elif isinstance(km, str):
+        km_text = km
+    else:
+        km_text = None
+
+    if km_text is not None:
+        section_counts["keyMappings_lines"] = len([ln for ln in km_text.splitlines() if ln.strip()])
+        km_res = validate_key_mappings(km_text, data)
         diagnostics.extend(km_res.diagnostics)
     elif km is not None:
         diagnostics.append(
@@ -210,7 +217,7 @@ def inspect_vimium_json(path: Path, data: DataStore) -> JsonAuditReport:
                 severity="error",
                 code="INVALID_OPTION_TYPE",
                 line=0,
-                message=f"Expected 'keyMappings' to be a string, got {type(km).__name__}",
+                message=f"Expected 'keyMappings' to be a string or list of strings, got {type(km).__name__}",
             )
         )
 

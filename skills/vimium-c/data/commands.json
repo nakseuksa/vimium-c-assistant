@@ -1,0 +1,1614 @@
+{
+  "directives": [
+    "map",
+    "map!",
+    "run",
+    "run!",
+    "mapKey",
+    "mapkey",
+    "unmap",
+    "unmap!",
+    "unmapAll",
+    "unmapall",
+    "shortcut",
+    "env",
+    "command"
+  ],
+  "default_mappings": {
+    "?": "showHelp",
+    "<a-c>": "previousTab",
+    "<a-s-c>": "nextTab",
+    "d": "scrollPageDown",
+    "<c-e>": "scrollDown",
+    "f": "LinkHints.activate",
+    "<f1>": "simBackspace",
+    "<s-f1>": "switchFocus",
+    "<f2>": "switchFocus",
+    "<f8>": "enterVisualMode",
+    "G": "scrollToBottom",
+    "gf": "nextFrame",
+    "gg": "scrollToTop",
+    "gi": "focusInput",
+    "gn": "toggleVomnibarStyle",
+    "gs": "toggleViewSource",
+    "gt": "nextTab",
+    "gu": "goUp",
+    "gF": "mainFrame",
+    "gT": "previousTab",
+    "gU": "goToRoot",
+    "g0": "firstTab",
+    "g$": "lastTab",
+    "h": "scrollLeft",
+    "H": "goBack",
+    "i": "enterInsertMode",
+    "j": "scrollDown",
+    "J": "previousTab",
+    "K": "nextTab",
+    "k": "scrollUp",
+    "l": "scrollRight",
+    "L": "goForward",
+    "<a-m>": "toggleMuteTab",
+    "N": "performBackwardsFind",
+    "n": "performFind",
+    "<a-n>": "performAnotherFind",
+    "o": "Vomnibar.activate",
+    "<a-p>": "togglePinTab",
+    "r": "reload",
+    "R": "reloadGivenTab",
+    "<a-r>": "reloadTab",
+    "<a-s-r>": "reopenTab",
+    "t": "createTab",
+    "<a-t>": "createTab",
+    "u": "scrollPageUp",
+    "V": "enterVisualLineMode",
+    "v": "enterVisualMode",
+    "<a-v>": "nextTab",
+    "W": "moveTabToNextWindow",
+    "x": "removeTab",
+    "X": "restoreTab",
+    "yt": "duplicateTab",
+    "yy": "copyCurrentUrl",
+    "<c-y>": "scrollUp",
+    "zH": "scrollToLeft",
+    "zL": "scrollToRight",
+    "/": "enterFindMode",
+    "`": "Marks.activate",
+    "^": "visitPreviousTab",
+    "[[": "goPrevious",
+    "]]": "goNext",
+    "<<": "moveTabLeft",
+    ">>": "moveTabRight",
+    "b": "Vomnibar.activateBookmarks",
+    "ge": "Vomnibar.activateUrl",
+    "gE": "Vomnibar.activateUrlInNewTab",
+    "m": "Marks.activateCreate",
+    "p": "openCopiedUrlInCurrentTab",
+    "yf": "LinkHints.activateCopyLinkUrl",
+    "B": "Vomnibar.activateBookmarksInNewTab",
+    "F": "LinkHints.activateOpenInNewTab",
+    "O": "Vomnibar.activateInNewTab",
+    "P": "openCopiedUrlInNewTab",
+    "T": "Vomnibar.activateTabs",
+    "<a-f>": "LinkHints.activateWithQueue",
+    "yv": "LinkHints.activateSelect",
+    "yi": "LinkHints.activateCopyImage"
+  },
+  "commands": {
+    "LinkHints.activate": {
+      "name": "LinkHints.activate",
+      "category": "pageNavigation",
+      "default_keys": [
+        "f"
+      ],
+      "zh_desc": "点击网页中的链接和按钮",
+      "en_desc": "Open a link in the current tab",
+      "aliases": [
+        "LinkHints.activateMode"
+      ],
+      "source_file": "background/key_mappings.ts"
+    },
+    "LinkHints.activateCopyImage": {
+      "name": "LinkHints.activateCopyImage",
+      "category": "pageNavigation",
+      "default_keys": [
+        "yi"
+      ],
+      "zh_desc": "复制图片到剪贴板",
+      "en_desc": "Copy image to the clipboard",
+      "aliases": [
+        "LinkHints.activateModeToCopyImage"
+      ],
+      "source_file": "background/key_mappings.ts"
+    },
+    "LinkHints.activateCopyLinkText": {
+      "name": "LinkHints.activateCopyLinkText",
+      "category": "pageNavigation",
+      "default_keys": [],
+      "zh_desc": "复制链接的文字内容",
+      "en_desc": "Copy a link text to the clipboard",
+      "aliases": [
+        "LinkHints.activateModeToCopyLinkText"
+      ],
+      "source_file": "background/key_mappings.ts"
+    },
+    "LinkHints.activateCopyLinkUrl": {
+      "name": "LinkHints.activateCopyLinkUrl",
+      "category": "pageNavigation",
+      "default_keys": [
+        "yf"
+      ],
+      "zh_desc": "复制链接的网址",
+      "en_desc": "Copy a link URL to the clipboard",
+      "aliases": [
+        "LinkHints.activateModeToCopyLinkUrl"
+      ],
+      "source_file": "background/key_mappings.ts"
+    },
+    "LinkHints.activateDownloadImage": {
+      "name": "LinkHints.activateDownloadImage",
+      "category": "pageNavigation",
+      "default_keys": [],
+      "zh_desc": "下载图片或音视频文件",
+      "en_desc": "Download image, video and audio",
+      "aliases": [
+        "LinkHints.activateModeToDownloadImage"
+      ],
+      "source_file": "background/key_mappings.ts"
+    },
+    "LinkHints.activateDownloadLink": {
+      "name": "LinkHints.activateDownloadLink",
+      "category": "pageNavigation",
+      "default_keys": [],
+      "zh_desc": "下载任意链接",
+      "en_desc": "Download link URL",
+      "aliases": [
+        "LinkHints.activateModeToDownloadLink"
+      ],
+      "source_file": "background/key_mappings.ts"
+    },
+    "LinkHints.activateEdit": {
+      "name": "LinkHints.activateEdit",
+      "category": "pageNavigation",
+      "default_keys": [],
+      "zh_desc": "选择文本框",
+      "en_desc": "Select an editable area",
+      "aliases": [
+        "LinkHints.activateModeToEdit"
+      ],
+      "source_file": "background/key_mappings.ts"
+    },
+    "LinkHints.activateFocus": {
+      "name": "LinkHints.activateFocus",
+      "category": "pageNavigation",
+      "default_keys": [],
+      "zh_desc": "移动焦点到网页内容",
+      "en_desc": "Focus an element",
+      "aliases": [
+        "LinkHints.activateModeToFocus"
+      ],
+      "source_file": "background/key_mappings.ts"
+    },
+    "LinkHints.activateHover": {
+      "name": "LinkHints.activateHover",
+      "category": "pageNavigation",
+      "default_keys": [],
+      "zh_desc": "模拟鼠标移动到网页内容上",
+      "en_desc": "Select an element and hover",
+      "aliases": [
+        "LinkHints.activateModeToHover"
+      ],
+      "source_file": "background/key_mappings.ts"
+    },
+    "LinkHints.activateLeave": {
+      "name": "LinkHints.activateLeave",
+      "category": "pageNavigation",
+      "default_keys": [],
+      "zh_desc": "模拟鼠标从网页内容上移出",
+      "en_desc": "Let mouse leave link",
+      "aliases": [
+        "LinkHints.activateModeToLeave",
+        "LinkHints.activateModeToUnhover",
+        "LinkHints.activateUnhover"
+      ],
+      "source_file": "background/key_mappings.ts"
+    },
+    "LinkHints.activateOpenImage": {
+      "name": "LinkHints.activateOpenImage",
+      "category": "pageNavigation",
+      "default_keys": [],
+      "zh_desc": "展示图片",
+      "en_desc": "Show image in a new tab",
+      "aliases": [
+        "LinkHints.activateModeToOpenImage"
+      ],
+      "source_file": "background/key_mappings.ts"
+    },
+    "LinkHints.activateOpenIncognito": {
+      "name": "LinkHints.activateOpenIncognito",
+      "category": "pageNavigation",
+      "default_keys": [],
+      "zh_desc": "在隐私窗口中打开链接",
+      "en_desc": "Open a link in incognito window",
+      "aliases": [
+        "LinkHints.activateModeToOpenIncognito"
+      ],
+      "source_file": "background/key_mappings.ts"
+    },
+    "LinkHints.activateOpenInNewForegroundTab": {
+      "name": "LinkHints.activateOpenInNewForegroundTab",
+      "category": "pageNavigation",
+      "default_keys": [],
+      "zh_desc": "在新标签页中打开链接",
+      "en_desc": "Open a link in a new tab and switch to it",
+      "aliases": [
+        "LinkHints.activateModeToOpenInNewForegroundTab"
+      ],
+      "source_file": "background/key_mappings.ts"
+    },
+    "LinkHints.activateOpenInNewTab": {
+      "name": "LinkHints.activateOpenInNewTab",
+      "category": "pageNavigation",
+      "default_keys": [
+        "F"
+      ],
+      "zh_desc": "在新标签页中打开链接（不转到）",
+      "en_desc": "Open a link in a new tab",
+      "aliases": [
+        "LinkHints.activateModeToOpenInNewTab"
+      ],
+      "source_file": "background/key_mappings.ts"
+    },
+    "LinkHints.activateOpenUrl": {
+      "name": "LinkHints.activateOpenUrl",
+      "category": "pageNavigation",
+      "default_keys": [],
+      "zh_desc": "直接打开链接网址而不模拟鼠标动作",
+      "en_desc": "Open a URL directly without simulating mouse actions",
+      "aliases": [
+        "LinkHints.activateModeToOpenUrl"
+      ],
+      "source_file": "background/key_mappings.ts"
+    },
+    "LinkHints.activateOpenVomnibar": {
+      "name": "LinkHints.activateOpenVomnibar",
+      "category": "vomnibarCommands",
+      "default_keys": [],
+      "zh_desc": "用搜索框编辑链接的文字内容",
+      "en_desc": "Edit a link text on Vomnibar",
+      "aliases": [
+        "LinkHints.activateModeToOpenVomnibar"
+      ],
+      "source_file": "background/key_mappings.ts"
+    },
+    "LinkHints.activateSearchLinkText": {
+      "name": "LinkHints.activateSearchLinkText",
+      "category": "pageNavigation",
+      "default_keys": [],
+      "zh_desc": "搜索链接的文字",
+      "en_desc": "Open or search a link text",
+      "aliases": [
+        "LinkHints.activateModeToSearchLinkText"
+      ],
+      "source_file": "background/key_mappings.ts"
+    },
+    "LinkHints.activateSelect": {
+      "name": "LinkHints.activateSelect",
+      "category": "pageNavigation",
+      "default_keys": [
+        "yv"
+      ],
+      "zh_desc": "选择文字以进入自由选择模式",
+      "en_desc": "Select text and enter visual mode",
+      "aliases": [
+        "LinkHints.activateModeToSelect"
+      ],
+      "source_file": "background/key_mappings.ts"
+    },
+    "LinkHints.activateWithQueue": {
+      "name": "LinkHints.activateWithQueue",
+      "category": "pageNavigation",
+      "default_keys": [
+        "<a-f>"
+      ],
+      "zh_desc": "连续点击网页中的链接和按钮",
+      "en_desc": "Open multiple links in a new tab",
+      "aliases": [
+        "LinkHints.activateModeWithQueue"
+      ],
+      "source_file": "background/key_mappings.ts"
+    },
+    "LinkHints.click": {
+      "name": "LinkHints.click",
+      "category": "pageNavigation",
+      "default_keys": [],
+      "zh_desc": "点击选中文字、当前键盘焦点或最近一次点击的对象",
+      "en_desc": "Click selected text, focused element or the nearest clicked",
+      "aliases": [],
+      "source_file": "background/key_mappings.ts"
+    },
+    "LinkHints.unhoverLast": {
+      "name": "LinkHints.unhoverLast",
+      "category": "pageNavigation",
+      "default_keys": [],
+      "zh_desc": "模拟鼠标从上一次点击的对象上移出",
+      "en_desc": "Stop hovering at last location",
+      "aliases": [],
+      "source_file": "background/key_mappings.ts"
+    },
+    "Marks.activate": {
+      "name": "Marks.activate",
+      "category": "pageNavigation",
+      "default_keys": [
+        "`"
+      ],
+      "zh_desc": "跳转到指定标记",
+      "en_desc": "Go to a mark",
+      "aliases": [
+        "Marks.activateGoto",
+        "Marks.activateGotoMode"
+      ],
+      "source_file": "background/key_mappings.ts"
+    },
+    "Marks.activateCreate": {
+      "name": "Marks.activateCreate",
+      "category": "pageNavigation",
+      "default_keys": [
+        "m"
+      ],
+      "zh_desc": "创建一个新标记",
+      "en_desc": "Create a new mark",
+      "aliases": [
+        "Marks.activateCreateMode"
+      ],
+      "source_file": "background/key_mappings.ts"
+    },
+    "Marks.clearGlobal": {
+      "name": "Marks.clearGlobal",
+      "category": "pageNavigation",
+      "default_keys": [],
+      "zh_desc": "清理所有全局标记",
+      "en_desc": "Remove all global marks",
+      "aliases": [],
+      "source_file": "background/key_mappings.ts"
+    },
+    "Marks.clearLocal": {
+      "name": "Marks.clearLocal",
+      "category": "pageNavigation",
+      "default_keys": [],
+      "zh_desc": "清理当前网页下的所有标记",
+      "en_desc": "Remove all local marks for this site",
+      "aliases": [],
+      "source_file": "background/key_mappings.ts"
+    },
+    "Vomnibar.activate": {
+      "name": "Vomnibar.activate",
+      "category": "vomnibarCommands",
+      "default_keys": [
+        "o"
+      ],
+      "zh_desc": "显示多功能搜索框",
+      "en_desc": "Open URL, bookmark, or history entry",
+      "aliases": [],
+      "source_file": "background/key_mappings.ts"
+    },
+    "Vomnibar.activateBookmarks": {
+      "name": "Vomnibar.activateBookmarks",
+      "category": "vomnibarCommands",
+      "default_keys": [
+        "b"
+      ],
+      "zh_desc": "显示搜索框并搜索收藏夹的内容",
+      "en_desc": "Open a bookmark",
+      "aliases": [],
+      "source_file": "background/key_mappings.ts"
+    },
+    "Vomnibar.activateBookmarksInNewTab": {
+      "name": "Vomnibar.activateBookmarksInNewTab",
+      "category": "vomnibarCommands",
+      "default_keys": [
+        "B"
+      ],
+      "zh_desc": "搜索收藏夹的内容并在新标签页打开",
+      "en_desc": "Open a bookmark in a new tab",
+      "aliases": [],
+      "source_file": "background/key_mappings.ts"
+    },
+    "Vomnibar.activateEditUrl": {
+      "name": "Vomnibar.activateEditUrl",
+      "category": "vomnibarCommands",
+      "default_keys": [
+        "ge"
+      ],
+      "zh_desc": "显示搜索框并编辑当前网址",
+      "en_desc": "Edit the current URL",
+      "aliases": [
+        "Vomnibar.activateUrl"
+      ],
+      "source_file": "background/key_mappings.ts"
+    },
+    "Vomnibar.activateEditUrlInNewTab": {
+      "name": "Vomnibar.activateEditUrlInNewTab",
+      "category": "vomnibarCommands",
+      "default_keys": [
+        "gE"
+      ],
+      "zh_desc": "编辑当前网址并在新标签页打开",
+      "en_desc": "Edit the current URL and open in a new tab",
+      "aliases": [
+        "Vomnibar.activateUrlInNewTab"
+      ],
+      "source_file": "background/key_mappings.ts"
+    },
+    "Vomnibar.activateHistory": {
+      "name": "Vomnibar.activateHistory",
+      "category": "vomnibarCommands",
+      "default_keys": [],
+      "zh_desc": "显示搜索框并搜索历史记录",
+      "en_desc": "Open a history",
+      "aliases": [],
+      "source_file": "background/key_mappings.ts"
+    },
+    "Vomnibar.activateHistoryInNewTab": {
+      "name": "Vomnibar.activateHistoryInNewTab",
+      "category": "vomnibarCommands",
+      "default_keys": [],
+      "zh_desc": "搜索历史记录并在新标签页打开",
+      "en_desc": "Open a history in a new tab",
+      "aliases": [],
+      "source_file": "background/key_mappings.ts"
+    },
+    "Vomnibar.activateInNewTab": {
+      "name": "Vomnibar.activateInNewTab",
+      "category": "vomnibarCommands",
+      "default_keys": [
+        "O"
+      ],
+      "zh_desc": "搜索混合内容并在新标签页打开",
+      "en_desc": "Open URL, history, … in a new tab",
+      "aliases": [],
+      "source_file": "background/key_mappings.ts"
+    },
+    "Vomnibar.activateTabs": {
+      "name": "Vomnibar.activateTabs",
+      "category": "vomnibarCommands",
+      "default_keys": [
+        "T"
+      ],
+      "zh_desc": "在所有标签页中搜索",
+      "en_desc": "Search through your open tabs",
+      "aliases": [
+        "Vomnibar.activateTabSelection"
+      ],
+      "source_file": "background/key_mappings.ts"
+    },
+    "addBookmark": {
+      "name": "addBookmark",
+      "category": "misc",
+      "default_keys": [],
+      "zh_desc": "将标签页添加到收藏夹",
+      "en_desc": "Add tabs into a bookmark folder",
+      "aliases": [],
+      "source_file": "background/key_mappings.ts"
+    },
+    "autoCopy": {
+      "name": "autoCopy",
+      "category": "misc",
+      "default_keys": [],
+      "zh_desc": "复制选中文字、网页标题或网址",
+      "en_desc": "Copy selected text or current frame's title or URL",
+      "aliases": [],
+      "source_file": "background/key_mappings.ts"
+    },
+    "autoOpen": {
+      "name": "autoOpen",
+      "category": "misc",
+      "default_keys": [],
+      "zh_desc": "打开或搜索选中文字或已复制的网址",
+      "en_desc": "Open selected or copied text in a new tab",
+      "aliases": [],
+      "source_file": "background/key_mappings.ts"
+    },
+    "blank": {
+      "name": "blank",
+      "category": "misc",
+      "default_keys": [],
+      "zh_desc": "空操作",
+      "en_desc": "Do nothing",
+      "aliases": [],
+      "source_file": "background/key_mappings.ts"
+    },
+    "captureTab": {
+      "name": "captureTab",
+      "category": "tabManipulation",
+      "default_keys": [],
+      "zh_desc": "对当前网页的可视区域截图",
+      "en_desc": "Capture visible area of current tab",
+      "aliases": [],
+      "source_file": "background/key_mappings.ts"
+    },
+    "clearContentSettings": {
+      "name": "clearContentSettings",
+      "category": "tabManipulation",
+      "default_keys": [],
+      "zh_desc": "撤销所有对网站的功能使用权限的修改",
+      "en_desc": "Clear extension's content settings",
+      "aliases": [
+        "clearCS",
+        "clearContentSetting"
+      ],
+      "source_file": "background/key_mappings.ts"
+    },
+    "clearFindHistory": {
+      "name": "clearFindHistory",
+      "category": "findCommands",
+      "default_keys": [],
+      "zh_desc": "清理页内查找功能中最近用过的词语",
+      "en_desc": "Clear find mode history",
+      "aliases": [],
+      "source_file": "background/key_mappings.ts"
+    },
+    "closeDownloadBar": {
+      "name": "closeDownloadBar",
+      "category": "misc",
+      "default_keys": [],
+      "zh_desc": "关闭窗口底部的下载进度栏",
+      "en_desc": "Close the bottom download bar elegantly",
+      "aliases": [],
+      "source_file": "background/key_mappings.ts"
+    },
+    "closeOtherTabs": {
+      "name": "closeOtherTabs",
+      "category": "tabManipulation",
+      "default_keys": [],
+      "zh_desc": "关闭当前窗口的其它所有标签页",
+      "en_desc": "Close all other tabs",
+      "aliases": [],
+      "source_file": "background/key_mappings.ts"
+    },
+    "closeSomeOtherTabs": {
+      "name": "closeSomeOtherTabs",
+      "category": "misc",
+      "default_keys": [],
+      "zh_desc": "关闭其它标签页",
+      "en_desc": "Close other tabs",
+      "aliases": [],
+      "source_file": "background/key_mappings.ts"
+    },
+    "closeTabsOnLeft": {
+      "name": "closeTabsOnLeft",
+      "category": "tabManipulation",
+      "default_keys": [],
+      "zh_desc": "关闭左侧所有标签页",
+      "en_desc": "Close all tabs on the left",
+      "aliases": [],
+      "source_file": "background/key_mappings.ts"
+    },
+    "closeTabsOnRight": {
+      "name": "closeTabsOnRight",
+      "category": "tabManipulation",
+      "default_keys": [],
+      "zh_desc": "关闭右侧所有标签页",
+      "en_desc": "Close all tabs on the right",
+      "aliases": [],
+      "source_file": "background/key_mappings.ts"
+    },
+    "confirm": {
+      "name": "confirm",
+      "category": "misc",
+      "default_keys": [],
+      "zh_desc": "弹出确认对话框并等待",
+      "en_desc": "Display confirmation dialog and wait",
+      "aliases": [],
+      "source_file": "background/key_mappings.ts"
+    },
+    "copyCurrentTitle": {
+      "name": "copyCurrentTitle",
+      "category": "pageNavigation",
+      "default_keys": [],
+      "zh_desc": "复制当前标签页的标题",
+      "en_desc": "Copy current tab's title",
+      "aliases": [],
+      "source_file": "background/key_mappings.ts"
+    },
+    "copyCurrentUrl": {
+      "name": "copyCurrentUrl",
+      "category": "pageNavigation",
+      "default_keys": [
+        "yy"
+      ],
+      "zh_desc": "复制当前标签页或当前子页面的网址或标题",
+      "en_desc": "Copy page's info",
+      "aliases": [],
+      "source_file": "background/key_mappings.ts"
+    },
+    "copyWindowInfo": {
+      "name": "copyWindowInfo",
+      "category": "tabManipulation",
+      "default_keys": [],
+      "zh_desc": "复制当前窗口所有标签页的标题和网址",
+      "en_desc": "Copy title/URL info of a current window",
+      "aliases": [],
+      "source_file": "background/key_mappings.ts"
+    },
+    "createTab": {
+      "name": "createTab",
+      "category": "tabManipulation",
+      "default_keys": [
+        "t",
+        "<a-t>"
+      ],
+      "zh_desc": "打开新的标签页",
+      "en_desc": "Create new tabs",
+      "aliases": [
+        "newTab"
+      ],
+      "source_file": "background/key_mappings.ts"
+    },
+    "debugBackground": {
+      "name": "debugBackground",
+      "category": "misc",
+      "default_keys": [],
+      "zh_desc": "打开 Vimium C 扩展程序的管理页",
+      "en_desc": "Debug the background page",
+      "aliases": [],
+      "source_file": "background/key_mappings.ts"
+    },
+    "discardTab": {
+      "name": "discardTab",
+      "category": "tabManipulation",
+      "default_keys": [],
+      "zh_desc": "暂时丢弃某个网页以节约资源",
+      "en_desc": "Discard some other tabs",
+      "aliases": [],
+      "source_file": "background/key_mappings.ts"
+    },
+    "dispatchEvent": {
+      "name": "dispatchEvent",
+      "category": "pageNavigation",
+      "default_keys": [],
+      "zh_desc": "模拟触发任意 DOM 事件",
+      "en_desc": "Simulate dipatching arbitrary DOM event",
+      "aliases": [],
+      "source_file": "background/key_mappings.ts"
+    },
+    "duplicateTab": {
+      "name": "duplicateTab",
+      "category": "tabManipulation",
+      "default_keys": [
+        "yt"
+      ],
+      "zh_desc": "复制当前标签页",
+      "en_desc": "Duplicate current tab for N times",
+      "aliases": [],
+      "source_file": "background/key_mappings.ts"
+    },
+    "editText": {
+      "name": "editText",
+      "category": "misc",
+      "default_keys": [],
+      "zh_desc": "向浏览器发送文字编辑指令",
+      "en_desc": "Send editing action to browser",
+      "aliases": [],
+      "source_file": "background/key_mappings.ts"
+    },
+    "enableContentSettingTemp": {
+      "name": "enableContentSettingTemp",
+      "category": "tabManipulation",
+      "default_keys": [],
+      "zh_desc": "在无痕窗口中授予网站对一项功能的使用权限",
+      "en_desc": "Enable the site's ContentSetting in incognito window",
+      "aliases": [
+        "enableCSTemp"
+      ],
+      "source_file": "background/key_mappings.ts"
+    },
+    "enterFindMode": {
+      "name": "enterFindMode",
+      "category": "findCommands",
+      "default_keys": [
+        "/"
+      ],
+      "zh_desc": "进入页内查找模式",
+      "en_desc": "Enter find mode",
+      "aliases": [],
+      "source_file": "background/key_mappings.ts"
+    },
+    "enterInsertMode": {
+      "name": "enterInsertMode",
+      "category": "pageNavigation",
+      "default_keys": [
+        "i"
+      ],
+      "zh_desc": "暂停识别快捷键，按 ESC 退出",
+      "en_desc": "Enter insert mode",
+      "aliases": [],
+      "source_file": "background/key_mappings.ts"
+    },
+    "enterVisualLineMode": {
+      "name": "enterVisualLineMode",
+      "category": "pageNavigation",
+      "default_keys": [
+        "V"
+      ],
+      "zh_desc": "进入文字选择模式（对齐到行）",
+      "en_desc": "Enter visual line mode",
+      "aliases": [],
+      "source_file": "background/key_mappings.ts"
+    },
+    "enterVisualMode": {
+      "name": "enterVisualMode",
+      "category": "pageNavigation",
+      "default_keys": [
+        "<f8>",
+        "v"
+      ],
+      "zh_desc": "进入文字自由选择模式",
+      "en_desc": "Enter visual mode",
+      "aliases": [],
+      "source_file": "background/key_mappings.ts"
+    },
+    "findSelected": {
+      "name": "findSelected",
+      "category": "findCommands",
+      "default_keys": [],
+      "zh_desc": "查找选择的词语",
+      "en_desc": "Find the selected text",
+      "aliases": [],
+      "source_file": "background/key_mappings.ts"
+    },
+    "findSelectedBackwards": {
+      "name": "findSelectedBackwards",
+      "category": "findCommands",
+      "default_keys": [],
+      "zh_desc": "向上查找选择的词语",
+      "en_desc": "Find the selected text, searching backwards",
+      "aliases": [],
+      "source_file": "background/key_mappings.ts"
+    },
+    "firstTab": {
+      "name": "firstTab",
+      "category": "tabManipulation",
+      "default_keys": [
+        "g0"
+      ],
+      "zh_desc": "切换到左起指定位置的标签页",
+      "en_desc": "Go to the first N-th tab",
+      "aliases": [],
+      "source_file": "background/key_mappings.ts"
+    },
+    "focusInput": {
+      "name": "focusInput",
+      "category": "pageNavigation",
+      "default_keys": [
+        "gi"
+      ],
+      "zh_desc": "进入文本框选择模式（Tab 切换）",
+      "en_desc": "Focus the N-th visible text box on the page and cycle using tab",
+      "aliases": [],
+      "source_file": "background/key_mappings.ts"
+    },
+    "focusOrLaunch": {
+      "name": "focusOrLaunch",
+      "category": "pageNavigation",
+      "default_keys": [],
+      "zh_desc": "切换到或新建指定网址的标签页",
+      "en_desc": "Focus a tab with given URL or open it",
+      "aliases": [],
+      "source_file": "background/key_mappings.ts"
+    },
+    "goBack": {
+      "name": "goBack",
+      "category": "historyNavigation",
+      "default_keys": [
+        "H"
+      ],
+      "zh_desc": "在历史记录中后退",
+      "en_desc": "Go back in history",
+      "aliases": [],
+      "source_file": "background/key_mappings.ts"
+    },
+    "goForward": {
+      "name": "goForward",
+      "category": "historyNavigation",
+      "default_keys": [
+        "L"
+      ],
+      "zh_desc": "在历史记录中前进",
+      "en_desc": "Go forward in history",
+      "aliases": [],
+      "source_file": "background/key_mappings.ts"
+    },
+    "goNext": {
+      "name": "goNext",
+      "category": "pageNavigation",
+      "default_keys": [
+        "]]"
+      ],
+      "zh_desc": "自动识别并访问下一个页面",
+      "en_desc": "Follow the link labeled next or \">\"",
+      "aliases": [],
+      "source_file": "background/key_mappings.ts"
+    },
+    "goPrevious": {
+      "name": "goPrevious",
+      "category": "pageNavigation",
+      "default_keys": [
+        "[["
+      ],
+      "zh_desc": "自动识别并访问上一个页面",
+      "en_desc": "Follow the link labeled previous or \"<\"",
+      "aliases": [],
+      "source_file": "background/key_mappings.ts"
+    },
+    "goToRoot": {
+      "name": "goToRoot",
+      "category": "pageNavigation",
+      "default_keys": [
+        "gU"
+      ],
+      "zh_desc": "访问当前网站的首页",
+      "en_desc": "Go to root of current URL hierarchy",
+      "aliases": [],
+      "source_file": "background/key_mappings.ts"
+    },
+    "goUp": {
+      "name": "goUp",
+      "category": "pageNavigation",
+      "default_keys": [
+        "gu"
+      ],
+      "zh_desc": "访问当前网址的上一层",
+      "en_desc": "Go up the URL hierarchy",
+      "aliases": [],
+      "source_file": "background/key_mappings.ts"
+    },
+    "joinTabs": {
+      "name": "joinTabs",
+      "category": "tabManipulation",
+      "default_keys": [],
+      "zh_desc": "合并所有窗口",
+      "en_desc": "Collect all tabs into current window",
+      "aliases": [],
+      "source_file": "background/key_mappings.ts"
+    },
+    "lastTab": {
+      "name": "lastTab",
+      "category": "tabManipulation",
+      "default_keys": [
+        "g$"
+      ],
+      "zh_desc": "切换到右起指定位置的标签页",
+      "en_desc": "Go to the last N-th tab",
+      "aliases": [],
+      "source_file": "background/key_mappings.ts"
+    },
+    "mainFrame": {
+      "name": "mainFrame",
+      "category": "pageNavigation",
+      "default_keys": [
+        "gF"
+      ],
+      "zh_desc": "移动键盘焦点到最外层页面",
+      "en_desc": "Select the tab's main/top frame",
+      "aliases": [],
+      "source_file": "background/key_mappings.ts"
+    },
+    "moveTabLeft": {
+      "name": "moveTabLeft",
+      "category": "tabManipulation",
+      "default_keys": [
+        "<<"
+      ],
+      "zh_desc": "向左移动标签页",
+      "en_desc": "Move tab to the left",
+      "aliases": [],
+      "source_file": "background/key_mappings.ts"
+    },
+    "moveTabRight": {
+      "name": "moveTabRight",
+      "category": "tabManipulation",
+      "default_keys": [
+        ">>"
+      ],
+      "zh_desc": "向右移动标签页",
+      "en_desc": "Move tab to the right",
+      "aliases": [],
+      "source_file": "background/key_mappings.ts"
+    },
+    "moveTabToIncognito": {
+      "name": "moveTabToIncognito",
+      "category": "tabManipulation",
+      "default_keys": [],
+      "zh_desc": "在无痕窗口中打开当前网页",
+      "en_desc": "Make tab in incognito window",
+      "aliases": [],
+      "source_file": "background/key_mappings.ts"
+    },
+    "moveTabToNewWindow": {
+      "name": "moveTabToNewWindow",
+      "category": "tabManipulation",
+      "default_keys": [],
+      "zh_desc": "移动标签页到新窗口",
+      "en_desc": "Move N tabs to new window",
+      "aliases": [],
+      "source_file": "background/key_mappings.ts"
+    },
+    "moveTabToNextWindow": {
+      "name": "moveTabToNextWindow",
+      "category": "tabManipulation",
+      "default_keys": [
+        "W"
+      ],
+      "zh_desc": "移动当前标签页到下一个窗口",
+      "en_desc": "Move tab to next window",
+      "aliases": [],
+      "source_file": "background/key_mappings.ts"
+    },
+    "nextFrame": {
+      "name": "nextFrame",
+      "category": "pageNavigation",
+      "default_keys": [
+        "gf"
+      ],
+      "zh_desc": "移动键盘焦点到下一个子页面",
+      "en_desc": "Cycle forward to the next frame on the page",
+      "aliases": [],
+      "source_file": "background/key_mappings.ts"
+    },
+    "nextTab": {
+      "name": "nextTab",
+      "category": "tabManipulation",
+      "default_keys": [
+        "<a-s-c>",
+        "gt",
+        "K",
+        "<a-v>"
+      ],
+      "zh_desc": "切换到右侧标签页",
+      "en_desc": "Go one tab right",
+      "aliases": [
+        "quickNext"
+      ],
+      "source_file": "background/key_mappings.ts"
+    },
+    "openBookmark": {
+      "name": "openBookmark",
+      "category": "misc",
+      "default_keys": [],
+      "zh_desc": "打开收藏的网址",
+      "en_desc": "Open a bookmark (folder)",
+      "aliases": [],
+      "source_file": "background/key_mappings.ts"
+    },
+    "openCopiedUrlInCurrentTab": {
+      "name": "openCopiedUrlInCurrentTab",
+      "category": "pageNavigation",
+      "default_keys": [
+        "p"
+      ],
+      "zh_desc": "在当前标签页打开复制的网址",
+      "en_desc": "Open the clipboard's URL in the current tab",
+      "aliases": [],
+      "source_file": "background/key_mappings.ts"
+    },
+    "openCopiedUrlInNewTab": {
+      "name": "openCopiedUrlInNewTab",
+      "category": "pageNavigation",
+      "default_keys": [
+        "P"
+      ],
+      "zh_desc": "新建标签页访问复制的网址",
+      "en_desc": "Open the clipboard's URL in N new tabs",
+      "aliases": [],
+      "source_file": "background/key_mappings.ts"
+    },
+    "openUrl": {
+      "name": "openUrl",
+      "category": "pageNavigation",
+      "default_keys": [],
+      "zh_desc": "访问网址",
+      "en_desc": "Open URL",
+      "aliases": [],
+      "source_file": "background/key_mappings.ts"
+    },
+    "parentFrame": {
+      "name": "parentFrame",
+      "category": "pageNavigation",
+      "default_keys": [],
+      "zh_desc": "移动键盘焦点到当前子页面的外层",
+      "en_desc": "Focus a parent frame",
+      "aliases": [],
+      "source_file": "background/key_mappings.ts"
+    },
+    "passNextKey": {
+      "name": "passNextKey",
+      "category": "misc",
+      "default_keys": [],
+      "zh_desc": "使下一次按键不识别为快捷键",
+      "en_desc": "Pass the next keys to the page",
+      "aliases": [],
+      "source_file": "background/key_mappings.ts"
+    },
+    "performAnotherFind": {
+      "name": "performAnotherFind",
+      "category": "findCommands",
+      "default_keys": [
+        "<a-n>"
+      ],
+      "zh_desc": "使用最近几次用过的词语在页内查找",
+      "en_desc": "Find the second or even earlier query words",
+      "aliases": [],
+      "source_file": "background/key_mappings.ts"
+    },
+    "performBackwardsFind": {
+      "name": "performBackwardsFind",
+      "category": "findCommands",
+      "default_keys": [
+        "N"
+      ],
+      "zh_desc": "在页内查找上一处",
+      "en_desc": "Cycle backward to the previous find match",
+      "aliases": [],
+      "source_file": "background/key_mappings.ts"
+    },
+    "performFind": {
+      "name": "performFind",
+      "category": "findCommands",
+      "default_keys": [
+        "n"
+      ],
+      "zh_desc": "在页内查找下一处",
+      "en_desc": "Cycle forward to the next find match",
+      "aliases": [],
+      "source_file": "background/key_mappings.ts"
+    },
+    "previousTab": {
+      "name": "previousTab",
+      "category": "tabManipulation",
+      "default_keys": [
+        "<a-c>",
+        "gT",
+        "J"
+      ],
+      "zh_desc": "切换到左侧标签页",
+      "en_desc": "Go one tab left",
+      "aliases": [],
+      "source_file": "background/key_mappings.ts"
+    },
+    "reload": {
+      "name": "reload",
+      "category": "pageNavigation",
+      "default_keys": [
+        "r"
+      ],
+      "zh_desc": "刷新当前子页面",
+      "en_desc": "Reload current frame",
+      "aliases": [],
+      "source_file": "background/key_mappings.ts"
+    },
+    "reloadGivenTab": {
+      "name": "reloadGivenTab",
+      "category": "pageNavigation",
+      "default_keys": [
+        "R"
+      ],
+      "zh_desc": "刷新右侧指定位置的标签页",
+      "en_desc": "Reload N-th tab",
+      "aliases": [],
+      "source_file": "background/key_mappings.ts"
+    },
+    "reloadTab": {
+      "name": "reloadTab",
+      "category": "pageNavigation",
+      "default_keys": [
+        "<a-r>"
+      ],
+      "zh_desc": "刷新整个网页",
+      "en_desc": "Reload N tabs",
+      "aliases": [],
+      "source_file": "background/key_mappings.ts"
+    },
+    "removeRightTab": {
+      "name": "removeRightTab",
+      "category": "tabManipulation",
+      "default_keys": [],
+      "zh_desc": "关闭右侧指定位置的标签页",
+      "en_desc": "Close N-th tab on the right",
+      "aliases": [],
+      "source_file": "background/key_mappings.ts"
+    },
+    "removeTab": {
+      "name": "removeTab",
+      "category": "tabManipulation",
+      "default_keys": [
+        "x"
+      ],
+      "zh_desc": "关闭标签页",
+      "en_desc": "Close N tabs",
+      "aliases": [],
+      "source_file": "background/key_mappings.ts"
+    },
+    "reopenTab": {
+      "name": "reopenTab",
+      "category": "historyNavigation",
+      "default_keys": [
+        "<a-s-r>"
+      ],
+      "zh_desc": "重新打开当前页面（不可前进后退）",
+      "en_desc": "Reopen current page",
+      "aliases": [],
+      "source_file": "background/key_mappings.ts"
+    },
+    "reset": {
+      "name": "reset",
+      "category": "misc",
+      "default_keys": [],
+      "zh_desc": "重置界面状态并回到命令模式",
+      "en_desc": "reset to normal mode",
+      "aliases": [],
+      "source_file": "background/key_mappings.ts"
+    },
+    "restoreGivenTab": {
+      "name": "restoreGivenTab",
+      "category": "tabManipulation",
+      "default_keys": [],
+      "zh_desc": "恢复指定序号的最近关闭的标签页",
+      "en_desc": "Restore the last N-th tab",
+      "aliases": [],
+      "source_file": "background/key_mappings.ts"
+    },
+    "restoreTab": {
+      "name": "restoreTab",
+      "category": "tabManipulation",
+      "default_keys": [
+        "X"
+      ],
+      "zh_desc": "恢复最近关闭的网页",
+      "en_desc": "Restore closed tabs",
+      "aliases": [],
+      "source_file": "background/key_mappings.ts"
+    },
+    "runKey": {
+      "name": "runKey",
+      "category": "misc",
+      "default_keys": [],
+      "zh_desc": "选择并执行另一个快捷键",
+      "en_desc": "Select and run another mapped key sequence",
+      "aliases": [],
+      "source_file": "background/key_mappings.ts"
+    },
+    "scrollDown": {
+      "name": "scrollDown",
+      "category": "pageNavigation",
+      "default_keys": [
+        "<c-e>",
+        "j"
+      ],
+      "zh_desc": "向下滚动",
+      "en_desc": "Scroll down",
+      "aliases": [],
+      "source_file": "background/key_mappings.ts"
+    },
+    "scrollFullPageDown": {
+      "name": "scrollFullPageDown",
+      "category": "pageNavigation",
+      "default_keys": [],
+      "zh_desc": "向下滚动整个页面的高度",
+      "en_desc": "Scroll a full page down",
+      "aliases": [],
+      "source_file": "background/key_mappings.ts"
+    },
+    "scrollFullPageUp": {
+      "name": "scrollFullPageUp",
+      "category": "pageNavigation",
+      "default_keys": [],
+      "zh_desc": "向上滚动整个页面的高度",
+      "en_desc": "Scroll a full page up",
+      "aliases": [],
+      "source_file": "background/key_mappings.ts"
+    },
+    "scrollLeft": {
+      "name": "scrollLeft",
+      "category": "pageNavigation",
+      "default_keys": [
+        "h"
+      ],
+      "zh_desc": "向左滚动",
+      "en_desc": "Scroll left",
+      "aliases": [],
+      "source_file": "background/key_mappings.ts"
+    },
+    "scrollPageDown": {
+      "name": "scrollPageDown",
+      "category": "pageNavigation",
+      "default_keys": [
+        "d"
+      ],
+      "zh_desc": "向下滚动半个页面的高度",
+      "en_desc": "Scroll a page down",
+      "aliases": [],
+      "source_file": "background/key_mappings.ts"
+    },
+    "scrollPageUp": {
+      "name": "scrollPageUp",
+      "category": "pageNavigation",
+      "default_keys": [
+        "u"
+      ],
+      "zh_desc": "向上滚动半个页面的高度",
+      "en_desc": "Scroll a page up",
+      "aliases": [],
+      "source_file": "background/key_mappings.ts"
+    },
+    "scrollPxDown": {
+      "name": "scrollPxDown",
+      "category": "pageNavigation",
+      "default_keys": [],
+      "zh_desc": "向下滚动 1 像素",
+      "en_desc": "Scroll 1px down",
+      "aliases": [],
+      "source_file": "background/key_mappings.ts"
+    },
+    "scrollPxLeft": {
+      "name": "scrollPxLeft",
+      "category": "pageNavigation",
+      "default_keys": [],
+      "zh_desc": "向左滚动 1 像素",
+      "en_desc": "Scroll 1px left",
+      "aliases": [],
+      "source_file": "background/key_mappings.ts"
+    },
+    "scrollPxRight": {
+      "name": "scrollPxRight",
+      "category": "pageNavigation",
+      "default_keys": [],
+      "zh_desc": "向右滚动 1 像素",
+      "en_desc": "Scroll 1px right",
+      "aliases": [],
+      "source_file": "background/key_mappings.ts"
+    },
+    "scrollPxUp": {
+      "name": "scrollPxUp",
+      "category": "pageNavigation",
+      "default_keys": [],
+      "zh_desc": "向上滚动 1 像素",
+      "en_desc": "Scroll 1px up",
+      "aliases": [],
+      "source_file": "background/key_mappings.ts"
+    },
+    "scrollRight": {
+      "name": "scrollRight",
+      "category": "pageNavigation",
+      "default_keys": [
+        "l"
+      ],
+      "zh_desc": "向右滚动",
+      "en_desc": "Scroll right",
+      "aliases": [],
+      "source_file": "background/key_mappings.ts"
+    },
+    "scrollSelect": {
+      "name": "scrollSelect",
+      "category": "pageNavigation",
+      "default_keys": [],
+      "zh_desc": "在（关闭状态的）下拉列表的选项中切换",
+      "en_desc": "Switch in items of a (closed) selection box",
+      "aliases": [],
+      "source_file": "background/key_mappings.ts"
+    },
+    "scrollTo": {
+      "name": "scrollTo",
+      "category": "misc",
+      "default_keys": [],
+      "zh_desc": "滚动到指定位置",
+      "en_desc": "Scroll to custom position",
+      "aliases": [],
+      "source_file": "background/key_mappings.ts"
+    },
+    "scrollToBottom": {
+      "name": "scrollToBottom",
+      "category": "pageNavigation",
+      "default_keys": [
+        "G"
+      ],
+      "zh_desc": "滚动到底部",
+      "en_desc": "Scroll to the bottom of the page",
+      "aliases": [],
+      "source_file": "background/key_mappings.ts"
+    },
+    "scrollToLeft": {
+      "name": "scrollToLeft",
+      "category": "pageNavigation",
+      "default_keys": [
+        "zH"
+      ],
+      "zh_desc": "滚动到最左侧",
+      "en_desc": "Scroll all the way to the left",
+      "aliases": [],
+      "source_file": "background/key_mappings.ts"
+    },
+    "scrollToRight": {
+      "name": "scrollToRight",
+      "category": "pageNavigation",
+      "default_keys": [
+        "zL"
+      ],
+      "zh_desc": "滚动到最右侧",
+      "en_desc": "Scroll all the way to the right",
+      "aliases": [],
+      "source_file": "background/key_mappings.ts"
+    },
+    "scrollToTop": {
+      "name": "scrollToTop",
+      "category": "pageNavigation",
+      "default_keys": [
+        "gg"
+      ],
+      "zh_desc": "滚动到顶部",
+      "en_desc": "Scroll to the top of the page",
+      "aliases": [],
+      "source_file": "background/key_mappings.ts"
+    },
+    "scrollUp": {
+      "name": "scrollUp",
+      "category": "pageNavigation",
+      "default_keys": [
+        "k",
+        "<c-y>"
+      ],
+      "zh_desc": "向上滚动",
+      "en_desc": "Scroll up",
+      "aliases": [],
+      "source_file": "background/key_mappings.ts"
+    },
+    "searchAs": {
+      "name": "searchAs",
+      "category": "misc",
+      "default_keys": [],
+      "zh_desc": "在当前搜索引擎中智能搜索选中或已复制的文字",
+      "en_desc": "Search selected or copied text using current search engine",
+      "aliases": [],
+      "source_file": "background/key_mappings.ts"
+    },
+    "searchInAnother": {
+      "name": "searchInAnother",
+      "category": "misc",
+      "default_keys": [],
+      "zh_desc": "智能切换到其它搜索引擎",
+      "en_desc": "Redo search in another search engine",
+      "aliases": [],
+      "source_file": "background/key_mappings.ts"
+    },
+    "sendToExtension": {
+      "name": "sendToExtension",
+      "category": "misc",
+      "default_keys": [],
+      "zh_desc": "向另一个扩展发送消息",
+      "en_desc": "Send message to another extension",
+      "aliases": [],
+      "source_file": "background/key_mappings.ts"
+    },
+    "showHelp": {
+      "name": "showHelp",
+      "category": "misc",
+      "default_keys": [
+        "?"
+      ],
+      "zh_desc": "显示帮助页面",
+      "en_desc": "Show help",
+      "aliases": [],
+      "source_file": "background/key_mappings.ts"
+    },
+    "showTip": {
+      "name": "showTip",
+      "category": "misc",
+      "default_keys": [],
+      "zh_desc": "显示任意提示文字",
+      "en_desc": "Show a tip on the HUD",
+      "aliases": [
+        "showHUD",
+        "showHud"
+      ],
+      "source_file": "background/key_mappings.ts"
+    },
+    "simulateBackspace": {
+      "name": "simulateBackspace",
+      "category": "pageNavigation",
+      "default_keys": [
+        "<f1>"
+      ],
+      "zh_desc": "模拟退格键删除文字",
+      "en_desc": "Simulate backspace once if focused",
+      "aliases": [
+        "simBackspace"
+      ],
+      "source_file": "background/key_mappings.ts"
+    },
+    "sortTabs": {
+      "name": "sortTabs",
+      "category": "tabManipulation",
+      "default_keys": [],
+      "zh_desc": "对当前窗口的所有标签页重新排序",
+      "en_desc": "Sort all tabs in current window",
+      "aliases": [],
+      "source_file": "background/key_mappings.ts"
+    },
+    "switchFocus": {
+      "name": "switchFocus",
+      "category": "pageNavigation",
+      "default_keys": [
+        "<s-f1>",
+        "<f2>"
+      ],
+      "zh_desc": "从当前文本框移走键盘焦点或恢复",
+      "en_desc": "Blur activeElement or refocus it",
+      "aliases": [],
+      "source_file": "background/key_mappings.ts"
+    },
+    "toggleContentSetting": {
+      "name": "toggleContentSetting",
+      "category": "tabManipulation",
+      "default_keys": [],
+      "zh_desc": "切换网站对一项功能的使用权限",
+      "en_desc": "Toggle the site's content settings",
+      "aliases": [
+        "toggleCS"
+      ],
+      "source_file": "background/key_mappings.ts"
+    },
+    "toggleLinkHintCharacters": {
+      "name": "toggleLinkHintCharacters",
+      "category": "misc",
+      "default_keys": [],
+      "zh_desc": "在当前页面临时切换用于定位链接和按钮的序号字符",
+      "en_desc": "Toggle the other link hints",
+      "aliases": [],
+      "source_file": "background/key_mappings.ts"
+    },
+    "toggleMuteTab": {
+      "name": "toggleMuteTab",
+      "category": "tabManipulation",
+      "default_keys": [
+        "<a-m>"
+      ],
+      "zh_desc": "切换网页静音",
+      "en_desc": "Mute or unmute current tab",
+      "aliases": [],
+      "source_file": "background/key_mappings.ts"
+    },
+    "togglePinTab": {
+      "name": "togglePinTab",
+      "category": "tabManipulation",
+      "default_keys": [
+        "<a-p>"
+      ],
+      "zh_desc": "固定/取消固定标签页",
+      "en_desc": "Pin or unpin N tabs",
+      "aliases": [],
+      "source_file": "background/key_mappings.ts"
+    },
+    "toggleReaderMode": {
+      "name": "toggleReaderMode",
+      "category": "misc",
+      "default_keys": [],
+      "zh_desc": "切换阅读模式",
+      "en_desc": "Toggle reader view",
+      "aliases": [],
+      "source_file": "background/key_mappings.ts"
+    },
+    "toggleStyle": {
+      "name": "toggleStyle",
+      "category": "misc",
+      "default_keys": [],
+      "zh_desc": "添加或停用指定 CSS 样式",
+      "en_desc": "Add or disable CSS styles",
+      "aliases": [],
+      "source_file": "background/key_mappings.ts"
+    },
+    "toggleSwitchTemp": {
+      "name": "toggleSwitchTemp",
+      "category": "misc",
+      "default_keys": [],
+      "zh_desc": "在当前页面临时切换任意选项",
+      "en_desc": "Toggle switch only on current page",
+      "aliases": [],
+      "source_file": "background/key_mappings.ts"
+    },
+    "toggleUrl": {
+      "name": "toggleUrl",
+      "category": "pageNavigation",
+      "default_keys": [],
+      "zh_desc": "修改当前标签页网址并访问",
+      "en_desc": "Modify the URL of the current tab page and visit",
+      "aliases": [],
+      "source_file": "background/key_mappings.ts"
+    },
+    "toggleViewSource": {
+      "name": "toggleViewSource",
+      "category": "pageNavigation",
+      "default_keys": [
+        "gs"
+      ],
+      "zh_desc": "显示当前页面的源代码",
+      "en_desc": "View page source",
+      "aliases": [],
+      "source_file": "background/key_mappings.ts"
+    },
+    "toggleVomnibarStyle": {
+      "name": "toggleVomnibarStyle",
+      "category": "vomnibarCommands",
+      "default_keys": [
+        "gn"
+      ],
+      "zh_desc": "临时切换搜索框的样式风格",
+      "en_desc": "Toggle styles of vomnibar page",
+      "aliases": [],
+      "source_file": "background/key_mappings.ts"
+    },
+    "toggleWindow": {
+      "name": "toggleWindow",
+      "category": "tabManipulation",
+      "default_keys": [],
+      "zh_desc": "改变窗口状态",
+      "en_desc": "Change window status",
+      "aliases": [],
+      "source_file": "background/key_mappings.ts"
+    },
+    "visitPreviousTab": {
+      "name": "visitPreviousTab",
+      "category": "tabManipulation",
+      "default_keys": [
+        "^"
+      ],
+      "zh_desc": "切换到最近访问的上一个标签页",
+      "en_desc": "Go to previously-visited tab on current window",
+      "aliases": [],
+      "source_file": "background/key_mappings.ts"
+    },
+    "wait": {
+      "name": "wait",
+      "category": "misc",
+      "default_keys": [],
+      "zh_desc": "",
+      "en_desc": "",
+      "aliases": [],
+      "source_file": "background/key_mappings.ts"
+    },
+    "zoom": {
+      "name": "zoom",
+      "category": "pageNavigation",
+      "default_keys": [],
+      "zh_desc": "缩放网页",
+      "en_desc": "Make a current tab zoom",
+      "aliases": [],
+      "source_file": "background/key_mappings.ts"
+    },
+    "zoomIn": {
+      "name": "zoomIn",
+      "category": "pageNavigation",
+      "default_keys": [],
+      "zh_desc": "放大网页",
+      "en_desc": "Make a current tab zoom in",
+      "aliases": [],
+      "source_file": "background/key_mappings.ts"
+    },
+    "zoomOut": {
+      "name": "zoomOut",
+      "category": "pageNavigation",
+      "default_keys": [],
+      "zh_desc": "缩小网页",
+      "en_desc": "Make a current tab zoom out",
+      "aliases": [],
+      "source_file": "background/key_mappings.ts"
+    },
+    "zoomReset": {
+      "name": "zoomReset",
+      "category": "pageNavigation",
+      "default_keys": [],
+      "zh_desc": "重置网页缩放比例",
+      "en_desc": "Reset zoom level",
+      "aliases": [],
+      "source_file": "background/key_mappings.ts"
+    }
+  }
+}

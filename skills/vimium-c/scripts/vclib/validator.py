@@ -124,7 +124,7 @@ def validate_key_mappings(
     for d in parsed.directives:
         if d.directive == "env" and d.target:
             defined_envs.add(d.target)
-        elif d.directive == "map" and len(d.key_tokens) == 1 and d.key_tokens[0].is_virtual:
+        elif d.directive in ("map", "run") and len(d.key_tokens) == 1 and d.key_tokens[0].is_virtual:
             defined_virtual_keys.add(d.key_tokens[0].canonical.lower())
 
     # Active built-in defaults (key sequence tuple -> default command name).

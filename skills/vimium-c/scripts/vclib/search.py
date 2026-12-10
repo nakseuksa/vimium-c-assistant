@@ -238,7 +238,14 @@ def read_wiki_slice(
         sec_low = section.strip().lower()
         start_idx: int | None = None
         start_level = 7
+        in_fence = False
         for idx, ln in enumerate(all_lines):
+            stripped = ln.lstrip()
+            if stripped.startswith("```") or stripped.startswith("~~~"):
+                in_fence = not in_fence
+                continue
+            if in_fence:
+                continue
             m = HEADING_RE.match(ln)
             if not m:
                 continue

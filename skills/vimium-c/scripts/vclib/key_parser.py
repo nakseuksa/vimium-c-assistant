@@ -2,7 +2,23 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-KNOWN_DIRECTIVES = frozenset({"map", "mapKey", "unmap", "unmapAll", "shortcut", "env"})
+KNOWN_DIRECTIVES = frozenset(
+    {
+        "map",
+        "map!",
+        "run",
+        "run!",
+        "mapKey",
+        "mapkey",
+        "unmap",
+        "unmap!",
+        "unmapAll",
+        "unmapall",
+        "shortcut",
+        "env",
+        "command",
+    }
+)
 VALID_MODIFIERS = frozenset({"a", "c", "m", "s"})
 MODIFIER_ORDER = {"a": 0, "c": 1, "m": 2, "s": 3}
 MODIFIER_ALIASES = {
@@ -16,7 +32,8 @@ MODIFIER_ALIASES = {
     "win": "m",
     "shift": "s",
 }
-VALID_MODE_SUFFIXES = frozenset({"i", "v", "o", "f", "l", "n"})
+VALID_MODE_SUFFIXES = frozenset({"i", "v", "o", "f", "l", "m", "n", "e", "s"})
+MAP_ALLOWED_MODE_SUFFIXES = frozenset({"i"})
 SPECIAL_KEYS = frozenset(
     {
         "enter",
@@ -208,12 +225,15 @@ def _parse_angle_token(
                         )
                     )
                     return None, issues
+            elif maybe_mode in MAP_ALLOWED_MODE_SUFFIXES:
+                mode_suffix = maybe_mode
+                body = prefix
             else:
                 issues.append(
                     ParseIssue(
                         line=line,
                         code="UNEXPECTED_MODE_SUFFIX",
-                        message=f"Mode suffix ':{maybe_mode}' is only supported in mapKey, not '{raw_token}'",
+                        message=f"Mode suffix ':{maybe_mode}' is only supported in mapKey (map/run only allow ':i'), not '{raw_token}'",
                     )
                 )
                 return None, issues
@@ -388,11 +408,11 @@ def parse_key_mappings(text: str) -> ParsedMappings:
 
         rest = parts[1:]
 
-        if directive == "unmapAll":
+        if directive in ("unmapAll", "unmapall"):
             directives.append(
                 MappingDirective(
                     line=line_no,
-                    directive=directive,
+                    directive="unmapAll",
                     raw_line=raw_line,
                     args=tuple(rest),
                     key_tokens=(),
@@ -402,10 +422,10 @@ def parse_key_mappings(text: str) -> ParsedMappings:
             )
             continue
 
-        if directive == "unmap":
+        if directive in ("unmap", "unmap!"):
             if len(rest) < 1:
                 issues.append(
-                    ParseIssue(line=line_no, code="MISSING_ARGUMENT", message="'unmap' requires a key sequence")
+                    ParseIssue(line=line_no, code="MISSING_ARGUMENT", message=f"'{directive}' requires a key sequence")
                 )
                 continue
             key_tokens, key_issues = tokenize_key_sequence(rest[0], allow_mode_suffix=False, line=line_no)
@@ -413,7 +433,7 @@ def parse_key_mappings(text: str) -> ParsedMappings:
             directives.append(
                 MappingDirective(
                     line=line_no,
-                    directive=directive,
+                    directive="unmap",
                     raw_line=raw_line,
                     args=tuple(rest),
                     key_tokens=tuple(key_tokens),
@@ -423,13 +443,13 @@ def parse_key_mappings(text: str) -> ParsedMappings:
             )
             continue
 
-        if directive == "map":
+        if directive in ("map", "map!"):
             if len(rest) < 2:
                 issues.append(
                     ParseIssue(
                         line=line_no,
                         code="MISSING_ARGUMENT",
-                        message="'map' requires <key> <command> [options...]",
+                        message=f"'{directive}' requires <key> <command> [options...]",
                     )
                 )
                 continue
@@ -440,7 +460,7 @@ def parse_key_mappings(text: str) -> ParsedMappings:
             directives.append(
                 MappingDirective(
                     line=line_no,
-                    directive=directive,
+                    directive="map",
                     raw_line=raw_line,
                     args=tuple(rest),
                     key_tokens=tuple(key_tokens),
@@ -450,13 +470,40 @@ def parse_key_mappings(text: str) -> ParsedMappings:
             )
             continue
 
-        if directive == "mapKey":
+        if directive in ("run", "run!"):
             if len(rest) < 2:
                 issues.append(
                     ParseIssue(
                         line=line_no,
                         code="MISSING_ARGUMENT",
-                        message="'mapKey' requires <fromKey> <toKey>",
+                        message=f"'{directive}' requires <key> <targetKeysOrCommand> [options...]",
+                    )
+                )
+                continue
+            key_tokens, key_issues = tokenize_key_sequence(rest[0], allow_mode_suffix=False, line=line_no)
+            issues.extend(key_issues)
+            opts, opt_issues = parse_command_options(rest[2:], line=line_no)
+            issues.extend(opt_issues)
+            directives.append(
+                MappingDirective(
+                    line=line_no,
+                    directive="run",
+                    raw_line=raw_line,
+                    args=tuple(rest),
+                    key_tokens=tuple(key_tokens),
+                    target=rest[1],
+                    options=opts,
+                )
+            )
+            continue
+
+        if directive in ("mapKey", "mapkey"):
+            if len(rest) < 2:
+                issues.append(
+                    ParseIssue(
+                        line=line_no,
+                        code="MISSING_ARGUMENT",
+                        message=f"'{directive}' requires <fromKey> <toKey>",
                     )
                 )
                 continue
@@ -469,11 +516,36 @@ def parse_key_mappings(text: str) -> ParsedMappings:
             directives.append(
                 MappingDirective(
                     line=line_no,
-                    directive=directive,
+                    directive="mapKey",
                     raw_line=raw_line,
                     args=tuple(rest),
                     key_tokens=tuple(from_tokens),
                     target="".join(t.canonical for t in to_tokens) if to_tokens else rest[1],
+                    options=opts,
+                )
+            )
+            continue
+
+        if directive == "command":
+            if len(rest) < 2:
+                issues.append(
+                    ParseIssue(
+                        line=line_no,
+                        code="MISSING_ARGUMENT",
+                        message="'command' requires <name> <targetCommand> [options...]",
+                    )
+                )
+                continue
+            opts, opt_issues = parse_command_options(rest[2:], line=line_no)
+            issues.extend(opt_issues)
+            directives.append(
+                MappingDirective(
+                    line=line_no,
+                    directive="command",
+                    raw_line=raw_line,
+                    args=tuple(rest),
+                    key_tokens=(),
+                    target=rest[1],
                     options=opts,
                 )
             )

@@ -1,0 +1,294 @@
+{
+  "options": {
+    "allBrowserUrls": {
+      "key": "allBrowserUrls",
+      "default_type": "boolean",
+      "default_value": false,
+      "zh_desc": "允许在所有浏览器内置页面尝试运行",
+      "en_desc": "Allow running on browser-privileged URLs"
+    },
+    "autoDarkMode": {
+      "key": "autoDarkMode",
+      "default_type": "number",
+      "default_value": 2,
+      "zh_desc": "自动跟随系统浅色/深色模式（2=自动，1=始终深色，0=浅色）",
+      "en_desc": "Auto dark mode (2=auto, 1=dark, 0=light)"
+    },
+    "autoReduceMotion": {
+      "key": "autoReduceMotion",
+      "default_type": "number",
+      "default_value": 2,
+      "zh_desc": "自动跟随系统减少动画设置",
+      "en_desc": "Auto follow prefers-reduced-motion"
+    },
+    "clipSub": {
+      "key": "clipSub",
+      "default_type": "string",
+      "default_value": "",
+      "zh_desc": "复制或打开文本时的正则替换规则（sed）",
+      "en_desc": "Regex substitution rules for copied/selected text"
+    },
+    "exclusionListenHash": {
+      "key": "exclusionListenHash",
+      "default_type": "boolean",
+      "default_value": true,
+      "zh_desc": "排除规则是否监听 URL hash 变化",
+      "en_desc": "Listen to URL hash changes for exclusion rules"
+    },
+    "exclusionOnlyFirstMatch": {
+      "key": "exclusionOnlyFirstMatch",
+      "default_type": "boolean",
+      "default_value": false,
+      "zh_desc": "排除规则仅应用第一条匹配项",
+      "en_desc": "Only apply the first matched exclusion rule"
+    },
+    "exclusionRules": {
+      "key": "exclusionRules",
+      "default_type": "array",
+      "default_value": [],
+      "zh_desc": "按网址禁用或放行特定快捷键的例外规则",
+      "en_desc": "Excluded URLs and pass-through keys"
+    },
+    "extAllowList": {
+      "key": "extAllowList",
+      "default_type": "string",
+      "default_value": "",
+      "zh_desc": "允许与 Vimium C 通信的扩展 ID 白名单",
+      "en_desc": "Allowed extension IDs for messaging"
+    },
+    "filterLinkHints": {
+      "key": "filterLinkHints",
+      "default_type": "boolean",
+      "default_value": false,
+      "zh_desc": "在 LinkHints 模式下使用链接文字筛选",
+      "en_desc": "Use link text to filter LinkHints"
+    },
+    "grabBackFocus": {
+      "key": "grabBackFocus",
+      "default_type": "boolean",
+      "default_value": false,
+      "zh_desc": "新打开或刷新网页时阻止输入框自动抢占焦点",
+      "en_desc": "Prevent inputs from auto-focusing on page load"
+    },
+    "hideHud": {
+      "key": "hideHud",
+      "default_type": "boolean",
+      "default_value": false,
+      "zh_desc": "隐藏右下角 HUD 状态提示框",
+      "en_desc": "Hide the Heads Up Display (HUD)"
+    },
+    "ignoreReadonly": {
+      "key": "ignoreReadonly",
+      "default_type": "string",
+      "default_value": "",
+      "zh_desc": "视为只读/非编辑区的 CSS 选择器列表",
+      "en_desc": "CSS selectors treated as read-only inputs"
+    },
+    "keyLayout": {
+      "key": "keyLayout",
+      "default_type": "number",
+      "default_value": 2,
+      "zh_desc": "键盘布局与修饰键处理标志位",
+      "en_desc": "Keyboard layout & modifier handling flags"
+    },
+    "keyboard": {
+      "key": "keyboard",
+      "default_type": "array",
+      "default_value": [
+        560,
+        33
+      ],
+      "zh_desc": "键盘连按延迟与重复间隔 [delay, interval] 毫秒",
+      "en_desc": "Keyboard repeat [delay, interval] in ms"
+    },
+    "keyupTime": {
+      "key": "keyupTime",
+      "default_type": "number",
+      "default_value": 120,
+      "zh_desc": "按键抬起判定超时（毫秒）",
+      "en_desc": "Keyup timeout in milliseconds"
+    },
+    "keyMappings": {
+      "key": "keyMappings",
+      "default_type": "string",
+      "default_value": "",
+      "zh_desc": "自定义快捷键映射规则（map/mapKey/unmap/runKey 等）",
+      "en_desc": "Custom key mappings"
+    },
+    "linkHintCharacters": {
+      "key": "linkHintCharacters",
+      "default_type": "string",
+      "default_value": "sadjklewcmpgh",
+      "zh_desc": "LinkHints 字母模式使用的标签字符集",
+      "en_desc": "Characters used for LinkHints labels"
+    },
+    "linkHintNumbers": {
+      "key": "linkHintNumbers",
+      "default_type": "string",
+      "default_value": "0123456789",
+      "zh_desc": "LinkHints 数字/筛选模式使用的数字字符集",
+      "en_desc": "Number characters used for filtered LinkHints"
+    },
+    "localeEncoding": {
+      "key": "localeEncoding",
+      "default_type": "string",
+      "default_value": "gbk",
+      "zh_desc": "部分链接/搜索词编码使用的区域字符集",
+      "en_desc": "Locale encoding for URLs/search"
+    },
+    "mouseReachable": {
+      "key": "mouseReachable",
+      "default_type": "boolean",
+      "default_value": true,
+      "zh_desc": "检测 LinkHints 元素是否被遮挡",
+      "en_desc": "Check if elements are reachable by mouse"
+    },
+    "newTabUrl": {
+      "key": "newTabUrl",
+      "default_type": "string",
+      "default_value": "",
+      "zh_desc": "createTab 打开的新标签页默认网址",
+      "en_desc": "Default URL for new tabs"
+    },
+    "nextPatterns": {
+      "key": "nextPatterns",
+      "default_type": "string",
+      "default_value": "\\u4e0b\\u4e00\\u5c01,\\u4e0b\\u9875,\\u4e0b\\u4e00\\u9875,\\u4e0b\\u4e00\\u7ae0,\\u540e\\u4e00\\u9875\\\n,\\u4e0b\\u4e00\\u5f20,next,more,newer,>,\\u203a,\\u2192,\\xbb,\\u226b,>>",
+      "zh_desc": "goNext 识别“下一页”的关键词列表",
+      "en_desc": "Patterns for goNext command"
+    },
+    "notifyUpdate": {
+      "key": "notifyUpdate",
+      "default_type": "boolean",
+      "default_value": true,
+      "zh_desc": "扩展更新后显示通知",
+      "en_desc": "Notify when Vimium C updates"
+    },
+    "omniBlockList": {
+      "key": "omniBlockList",
+      "default_type": "string",
+      "default_value": "",
+      "zh_desc": "Vomnibar 搜索结果屏蔽规则",
+      "en_desc": "Blocklist for Vomnibar suggestions"
+    },
+    "passEsc": {
+      "key": "passEsc",
+      "default_type": "string",
+      "default_value": "",
+      "zh_desc": "按 Esc 时透传给网页的控件 CSS 选择器",
+      "en_desc": "CSS selectors where Esc passes through"
+    },
+    "preferBrowserSearch": {
+      "key": "preferBrowserSearch",
+      "default_type": "boolean",
+      "default_value": true,
+      "zh_desc": "未指定搜索引擎时优先使用浏览器默认引擎",
+      "en_desc": "Prefer browser default search engine"
+    },
+    "previousPatterns": {
+      "key": "previousPatterns",
+      "default_type": "string",
+      "default_value": "\\u4e0a\\u4e00\\u5c01,\\u4e0a\\u9875,\\u4e0a\\u4e00\\u9875,\\u4e0a\\u4e00\\u7ae0,\\u524d\\u4e00\\u9875\\\n,\\u4e0a\\u4e00\\u5f20,prev,previous,back,older,<,\\u2039,\\u2190,\\xab,\\u226a,<<",
+      "zh_desc": "goPrevious 识别“上一页”的关键词列表",
+      "en_desc": "Patterns for goPrevious command"
+    },
+    "regexFindMode": {
+      "key": "regexFindMode",
+      "default_type": "boolean",
+      "default_value": false,
+      "zh_desc": "页内查找默认启用正则表达式",
+      "en_desc": "Use regular expressions by default in Find Mode"
+    },
+    "scrollStepSize": {
+      "key": "scrollStepSize",
+      "default_type": "number",
+      "default_value": 100,
+      "zh_desc": "单次滚动的基础步长（像素）",
+      "en_desc": "Scroll step size in pixels"
+    },
+    "searchUrl": {
+      "key": "searchUrl",
+      "default_type": "string",
+      "default_value": "",
+      "zh_desc": "默认搜索引擎网址模板",
+      "en_desc": "Default search engine URL"
+    },
+    "searchEngines": {
+      "key": "searchEngines",
+      "default_type": "string",
+      "default_value": "",
+      "zh_desc": "自定义搜索引擎规则列表",
+      "en_desc": "Custom search engine rules"
+    },
+    "showActionIcon": {
+      "key": "showActionIcon",
+      "default_type": "boolean",
+      "default_value": true,
+      "zh_desc": "在浏览器工具栏显示动态状态图标",
+      "en_desc": "Show dynamic status on toolbar icon"
+    },
+    "showAdvancedCommands": {
+      "key": "showAdvancedCommands",
+      "default_type": "boolean",
+      "default_value": true,
+      "zh_desc": "帮助弹窗默认显示高级命令",
+      "en_desc": "Show advanced commands in help dialog"
+    },
+    "showInIncognito": {
+      "key": "showInIncognito",
+      "default_type": "boolean",
+      "default_value": false,
+      "zh_desc": "在无痕窗口中显示或启用相关提示",
+      "en_desc": "Show/sync settings in incognito"
+    },
+    "smoothScroll": {
+      "key": "smoothScroll",
+      "default_type": "boolean",
+      "default_value": true,
+      "zh_desc": "启用内置平滑滚动算法",
+      "en_desc": "Use smooth scrolling"
+    },
+    "titleIgnoreList": {
+      "key": "titleIgnoreList",
+      "default_type": "string",
+      "default_value": "",
+      "zh_desc": "Vomnibar 忽略的网页标题模式",
+      "en_desc": "Title patterns ignored in Vomnibar"
+    },
+    "userDefinedCss": {
+      "key": "userDefinedCss",
+      "default_type": "string",
+      "default_value": "",
+      "zh_desc": "自定义 HUD、LinkHints、Vomnibar 的界面 CSS",
+      "en_desc": "Custom CSS for Vimium C UI"
+    },
+    "vomnibarOptions": {
+      "key": "vomnibarOptions",
+      "default_type": "object",
+      "default_value": {},
+      "zh_desc": "Vomnibar 尺寸、最大匹配数、样式等高级配置",
+      "en_desc": "Vomnibar layout, maxMatches, and styles"
+    },
+    "vimSync": {
+      "key": "vimSync",
+      "default_type": "null",
+      "default_value": null,
+      "zh_desc": "启用浏览器账号配置同步",
+      "en_desc": "Sync settings across browsers"
+    },
+    "vomnibarPage": {
+      "key": "vomnibarPage",
+      "default_type": "string",
+      "default_value": "front/vomnibar.html",
+      "zh_desc": "自定义 Vomnibar 页面地址",
+      "en_desc": "Custom Vomnibar page URL"
+    },
+    "waitForEnter": {
+      "key": "waitForEnter",
+      "default_type": "boolean",
+      "default_value": true,
+      "zh_desc": "LinkHints 文字筛选模式是否需按回车确认",
+      "en_desc": "Require Enter in filtered LinkHints"
+    }
+  }
+}
