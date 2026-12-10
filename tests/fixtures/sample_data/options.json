@@ -1,0 +1,32 @@
+{
+  "options": {
+    "keyMappings": {
+      "key": "keyMappings",
+      "default_type": "string",
+      "default_value": "",
+      "zh_desc": "自定义快捷键映射规则",
+      "en_desc": "Custom key mappings"
+    },
+    "exclusionRules": {
+      "key": "exclusionRules",
+      "default_type": "array",
+      "default_value": [],
+      "zh_desc": "按网址自动禁用或放行指定按键的规则",
+      "en_desc": "Excluded URLs and keys"
+    },
+    "searchEngines": {
+      "key": "searchEngines",
+      "default_type": "string",
+      "default_value": "",
+      "zh_desc": "自定义搜索引擎规则",
+      "en_desc": "Custom search engines"
+    },
+    "userDefinedCss": {
+      "key": "userDefinedCss",
+      "default_type": "string",
+      "default_value": "",
+      "zh_desc": "自定义界面 CSS 样式",
+      "en_desc": "Custom CSS for Vimium C UI"
+    }
+  }
+}

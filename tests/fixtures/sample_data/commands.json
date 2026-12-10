@@ -1,0 +1,95 @@
+{
+  "directives": ["map", "mapKey", "unmap", "unmapAll", "shortcut", "env"],
+  "default_mappings": {
+    "f": "LinkHints.activate",
+    "j": "scrollDown",
+    "x": "removeTab",
+    "X": "restoreTab",
+    "gg": "scrollToTop",
+    "gi": "focusInput",
+    "o": "Vomnibar.activate"
+  },
+  "commands": {
+    "LinkHints.activate": {
+      "name": "LinkHints.activate",
+      "category": "navigation",
+      "default_keys": ["f"],
+      "zh_desc": "在当前标签页打开链接",
+      "en_desc": "Open a link in the current tab",
+      "aliases": ["LinkHints.activateMode"],
+      "source_file": "background/all_commands.ts"
+    },
+    "scrollDown": {
+      "name": "scrollDown",
+      "category": "scrolling",
+      "default_keys": ["j"],
+      "zh_desc": "向下滚动",
+      "en_desc": "Scroll down",
+      "aliases": [],
+      "source_file": "background/all_commands.ts"
+    },
+    "scrollToTop": {
+      "name": "scrollToTop",
+      "category": "scrolling",
+      "default_keys": ["gg"],
+      "zh_desc": "滚动到页面顶部",
+      "en_desc": "Scroll to the top of the page",
+      "aliases": [],
+      "source_file": "background/all_commands.ts"
+    },
+    "focusInput": {
+      "name": "focusInput",
+      "category": "navigation",
+      "default_keys": ["gi"],
+      "zh_desc": "聚焦到第一个输入框",
+      "en_desc": "Focus the first text input on the page",
+      "aliases": [],
+      "source_file": "background/all_commands.ts"
+    },
+    "removeTab": {
+      "name": "removeTab",
+      "category": "tabs",
+      "default_keys": ["x"],
+      "zh_desc": "关闭当前标签页",
+      "en_desc": "Close current tab",
+      "aliases": [],
+      "source_file": "background/all_commands.ts"
+    },
+    "restoreTab": {
+      "name": "restoreTab",
+      "category": "tabs",
+      "default_keys": ["X"],
+      "zh_desc": "重新打开关闭的标签页",
+      "en_desc": "Reopen closed tab",
+      "aliases": [],
+      "source_file": "background/all_commands.ts"
+    },
+    "runKey": {
+      "name": "runKey",
+      "category": "misc",
+      "default_keys": [],
+      "zh_desc": "按条件执行键位序列或命令树",
+      "en_desc": "Run a sequence of keys or command tree",
+      "aliases": [],
+      "source_file": "background/all_commands.ts"
+    },
+    "openUrl": {
+      "name": "openUrl",
+      "category": "misc",
+      "default_keys": [],
+      "zh_desc": "打开指定网址",
+      "en_desc": "Open a URL",
+      "aliases": [],
+      "source_file": "background/all_commands.ts"
+    },
+    "Vomnibar.activate": {
+      "name": "Vomnibar.activate",
+      "category": "vomnibar",
+      "default_keys": ["o"],
+      "zh_desc": "打开多功能搜索框（Vomnibar）",
+      "en_desc": "Open URL, bookmark or history entry",
+      "aliases": [],
+      "source_file": "background/all_commands.ts"
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "sections": [
+    {
+      "page": "Home.md",
+      "heading": "Vimium C Wiki",
+      "line_start": 1,
+      "line_end": 4,
+      "tokens": ["vimium", "wiki", "key", "mappings", "runkey", "快捷", "键"],
+      "preview": "Welcome to the Vimium C wiki covering custom key mappings and runKey."
+    },
+    {
+      "page": "Home.md",
+      "heading": "Keyboard Layouts and IME",
+      "line_start": 5,
+      "line_end": 8,
+      "tokens": ["keyboard", "layout", "ime", "mapkey", "中文", "输入", "法"],
+      "preview": "Use mapKey to map Chinese IME punctuation or other layouts."
+    }
+  ]
+}
